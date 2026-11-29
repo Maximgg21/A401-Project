@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://bjgt7wjjllj1e" path="res://assets/art/craftpix_dungeon/Objects.png" id="1_objects"]
+
+[node name="Chest" type="Sprite2D"]
+texture = ExtResource("1_objects")
+offset = Vector2(0, 3)
+region_enabled = true
+region_rect = Rect2(135, 4, 19, 18)

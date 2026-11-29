@@ -13,7 +13,7 @@
 [ext_resource type="Resource" uid="uid://bihwdme2gsrvs" path="res://data/map_tiles/wood_floor.tres" id="9_7lxt6"]
 [ext_resource type="Script" uid="uid://548hv27vlbcu" path="res://scenes/map_editor/editor_camera.gd" id="12_pwm8t"]
 [ext_resource type="Script" uid="uid://dxbr875roxee3" path="res://scenes/combat/map_renderer.gd" id="13_15css"]
-[ext_resource type="TileSet" uid="uid://rym8sugighb6" path="res://data/tilesets/dungeon.tres" id="14_lq754"]
+[ext_resource type="TileSet" uid="uid://ckyf6b1qykg3" path="res://data/tilesets/craftpix_dungeon.tres" id="14_lq754"]
 [ext_resource type="Script" uid="uid://cobnj4fhbgyir" path="res://scenes/map_editor/map_editor_preview.gd" id="15_uk6pk"]
 
 [node name="MapEditor" type="Node2D" unique_id=955155211]

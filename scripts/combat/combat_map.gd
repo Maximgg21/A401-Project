@@ -4,6 +4,7 @@ extends RefCounted
 var width: int
 var height: int
 var tiles: Array[MapTile]
+var props: Dictionary[Vector2i, PackedScene] = { }
 
 
 static func from_template(template: RoomTemplate) -> CombatMap:
@@ -15,6 +16,7 @@ static func from_template(template: RoomTemplate) -> CombatMap:
 		var tile := MapTile.new()
 		tile.type = template.tile_palette[template.tile_indices[i]]
 		map.tiles[i] = tile
+	map.props = template.props
 	return map
 
 

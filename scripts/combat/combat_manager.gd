@@ -130,7 +130,7 @@ func get_entity_at(cell: Vector2i) -> MapEntity:
 
 
 func can_enter(entity: MapEntity, cell: Vector2i) -> bool:
-	if not map.in_bounds(cell) or _entity_at.has(cell):
+	if not map.in_bounds(cell) or _entity_at.has(cell) or map.props.has(cell):
 		return false
 	var tile := map.get_tile(cell)
 	if tile == null or tile.type == null:
@@ -211,6 +211,8 @@ func _blocked_cells(except: MapEntity) -> Dictionary:
 	for cell in _entity_at:
 		if _entity_at[cell] != except:
 			blocked[cell] = true
+	for cell in map.props:
+		blocked[cell] = true
 	return blocked
 
 

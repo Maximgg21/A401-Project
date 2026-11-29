@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbmpmn6vea6b2"]
 
 [ext_resource type="Script" uid="uid://bvxgv8snlcag5" path="res://scenes/combat/combat_map_node.gd" id="1_ldplt"]
-[ext_resource type="TileSet" uid="uid://rym8sugighb6" path="res://data/tilesets/dungeon.tres" id="2_7aq0h"]
+[ext_resource type="TileSet" path="res://data/tilesets/craftpix_dungeon.tres" id="2_7aq0h"]
 [ext_resource type="Script" uid="uid://dxbr875roxee3" path="res://scenes/combat/map_renderer.gd" id="3_6qeux"]
 [ext_resource type="Script" uid="uid://bsvbds46s7r2k" path="res://scenes/combat/map_entities.gd" id="4_7aq0h"]
 
