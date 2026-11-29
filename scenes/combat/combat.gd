@@ -1,6 +1,8 @@
 class_name Combat
 extends Node2D
 
+const PAUSE_MENU := preload("res://scenes/ui/pause_menu.tscn")
+
 @export var test_room: RoomTemplate
 @export var manager: CombatManager
 @export var renderer: CombatMapNode
@@ -12,6 +14,7 @@ extends Node2D
 
 
 func _ready() -> void:
+	add_child(PAUSE_MENU.instantiate())
 	# TODO: have this choose a spawn point in the template with rng
 	var hero_start = test_room.player_spawns[0]
 	var enemy_start = test_room.enemy_spawns[0]
@@ -27,6 +30,7 @@ func _ready() -> void:
 	entities.setup(manager, renderer.map_renderer)
 	entities.bind_view(manager.hero, hero_view)
 	entities.bind_view(manager.enemy, enemy_view)
+	enemy_view.face(hero_view.global_position)
 	overlay.setup(manager, renderer.map_renderer)
 
 	enemy_view.hovered.connect(hud._on_target_hovered)

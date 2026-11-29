@@ -1,0 +1,286 @@
+LPC characters (hero and enemies)
+
+Built from layers of the Universal LPC Spritesheet Character Generator:
+  https://liberatedpixelcup.github.io/Universal-LPC-Spritesheet-Character-Generator/
+  https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+
+<name>.png is 64x64 frames: rows 0-3 walk (9 frames), rows 4-7 idle (2), row 8 hurt (6).
+<name>_attack.png is the weapon's attack (slash or thrust), 64, 128 or 192px frames.
+Direction rows are up, left, down, right. <name>_frames.tres holds the SpriteFrames the game uses.
+
+These sheets are combined from the layers credited below and keep their licenses.
+Each layer lists every license it is offered under (CC-BY-SA 3.0, GPL 3.0, OGA-BY 3.0, CC0...).
+
+== Layers per character (definition / color or variant) ==
+hero:
+  - body/shadow
+  - body/body
+  - head/heads/human/heads_human_male (color_2=ulpc.brown)
+  - hair/short/hair_plain (color=ulpc.chestnut)
+  - legs/pants/legs_pants (color=ulpc.navy)
+  - feet/boots/feet_boots_basic (color=ulpc.brown)
+  - torso/armour/torso_armour_leather
+  - torso/cape/cape_solid (color=ulpc.red)
+  - weapons/shields/heater/shield_heater_revised_wood (color=ulpc.oak)
+  - weapons/sword/weapon_sword_arming (steel)
+orc:
+  - body/shadow
+  - body/body (color=ulpc.green)
+  - head/heads/fantasy/heads_orc_male (color=ulpc.green)
+  - legs/pants/legs_pants (color=ulpc.brown)
+  - feet/boots/feet_boots_basic (color=ulpc.black)
+  - torso/armour/torso_armour_leather (color_1=ulpc.walnut)
+  - weapons/blunt/weapon_blunt_mace (mace)
+orc_warrior:
+  - body/shadow
+  - body/body (color=ulpc.dark_green)
+  - head/heads/fantasy/heads_orc_male (color=ulpc.dark_green)
+  - legs/legs_armour (color=ulpc.steel)
+  - feet/feet_armour (color=ulpc.steel)
+  - torso/armour/torso_armour_plate (color=ulpc.steel)
+  - arms/arms_armour (color=ulpc.steel)
+  - headwear/helmets/helmets/hat_helmet_spangenhelm_viking (color=ulpc.steel)
+  - weapons/blunt/weapon_blunt_waraxe (waraxe)
+skeleton:
+  - body/shadow
+  - body/special/body_skeleton
+  - head/heads/undead/heads_skeleton
+  - weapons/sword/weapon_sword_arming (iron)
+skeleton_mage:
+  - body/shadow
+  - body/special/body_skeleton
+  - head/heads/undead/heads_skeleton
+  - torso/cape/cape_tattered (color=ulpc.purple)
+  - headwear/hats/magic/hat_magic_wizard (purple)
+  - weapons/magic/weapon_magic_gnarled (dark)
+orc_rogue:
+  - body/shadow
+  - body/body (color=ulpc.pale_green)
+  - head/heads/fantasy/heads_orc_male (color=ulpc.pale_green)
+  - legs/pants/legs_pants (color=ulpc.charcoal)
+  - feet/boots/feet_boots_basic (color=ulpc.black)
+  - torso/armour/torso_armour_leather (color_1=ulpc.black)
+  - headwear/coverings/hoods/hat_hood_cloth (color=ulpc.charcoal)
+  - weapons/sword/weapon_sword_dagger (dagger)
+orc_shaman:
+  - body/shadow
+  - body/body (color=ulpc.green)
+  - head/heads/fantasy/heads_orc_male (color=ulpc.green)
+  - legs/pants/legs_pants (color=ulpc.tan)
+  - torso/cape/cape_tattered (color=ulpc.maroon)
+  - headwear/helmets/accessories/hat_accessory_horns_upward (color=ulpc.ceramic)
+  - weapons/magic/weapon_magic_gnarled (red)
+skeleton_rogue:
+  - body/shadow
+  - body/special/body_skeleton
+  - head/heads/undead/heads_skeleton
+  - headwear/coverings/hoods/hat_hood_cloth (color=ulpc.black)
+  - weapons/sword/weapon_sword_dagger (dagger)
+skeleton_warrior:
+  - body/shadow
+  - body/special/body_skeleton
+  - head/heads/undead/heads_skeleton
+  - torso/armour/torso_armour_plate (color=ulpc.steel)
+  - headwear/helmets/helmets/hat_helmet_nasal (color=ulpc.steel)
+  - weapons/shields/heater/shield_heater_revised_wood (color=ulpc.walnut)
+  - weapons/sword/weapon_sword_arming (steel)
+
+== Credits ==
+arms/armour/plate/male  (used by: orc_warrior)
+  Authors: Michael Whitlock (bigbeargames), Matthew Krohn (makrohn), Johannes Sjölund (wulax), bluecarrot16, JaidynReiman
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  http://opengameart.org/content/lpc-clothing-updates
+  Notes: original by wulax, recolors by bigbeargames; adapted to v3 bases and further recolors by bluecarrot16, climb/emote/jump by JaidynReiman
+
+body/bodies/male  (used by: hero, orc, orc_warrior, orc_rogue, orc_shaman)
+  Authors: bluecarrot16, JaidynReiman, Benjamin K. Smith (BenCreating), Evert, Eliza Wyatt (ElizaWy), TheraHedwig, MuffinElZangano, Durrani, Johannes Sjölund (wulax), Stephen Challener (Redshrike)
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  https://opengameart.org/content/lpc-male-jumping-animation-by-durrani
+  https://opengameart.org/content/lpc-runcycle-and-diagonal-walkcycle
+  https://opengameart.org/content/lpc-revised-character-basics
+  https://opengameart.org/content/lpc-be-seated
+  https://opengameart.org/content/lpc-runcycle-for-male-muscular-and-pregnant-character-bases-with-modular-heads
+  https://opengameart.org/content/lpc-jump-expanded
+  https://opengameart.org/content/lpc-character-bases
+  Notes: see details at https://opengameart.org/content/lpc-character-bases; 'Thick' Male Revised Run/Climb by JaidynReiman (based on ElizaWy's LPC Revised)
+
+body/bodies/skeleton  (used by: skeleton, skeleton_mage, skeleton_rogue, skeleton_warrior)
+  Authors: bluecarrot16, Napsio, JaidynReiman, Johannes Sjölund (wulax), Stephen Challener (Redshrike)
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  https://opengameart.org/content/lpc-skeleton
+  https://opengameart.org/content/lpc-character-bases
+
+cape/solid/bg  (used by: hero)
+  Authors: Nila122, JaidynReiman
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more
+  https://opengameart.org/content/lpc-roman-armor
+
+cape/solid/fg  (used by: hero)
+  Authors: bluecarrot16, JaidynReiman
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more
+  https://opengameart.org/content/lpc-roman-armor
+  http://opengameart.org/content/lpc-clothing-updates
+
+cape/tattered/bg  (used by: skeleton_mage, orc_shaman)
+  Authors: Nila122, JaidynReiman
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more
+  https://opengameart.org/content/lpc-roman-armor
+
+cape/tattered/fg  (used by: skeleton_mage, orc_shaman)
+  Authors: Nila122, JaidynReiman
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-curly-hair-elven-ears-white-cape-with-blue-trim-and-more
+  https://opengameart.org/content/lpc-roman-armor
+
+feet/armour/plate  (used by: orc_warrior)
+  Authors: Matthew Krohn (makrohn), Johannes Sjölund (wulax)
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  Notes: original by wulax, recolors by bigbeargames, edits for v3 base and recolors by bluecarrot16
+
+feet/boots/basic  (used by: hero, orc, orc_rogue)
+  Authors: JaidynReiman, bluecarrot16, Nila122
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+  https://opengameart.org/content/lpc-clothes-and-hair
+  https://opengameart.org/content/lpc-expanded-socks-shoes
+  Notes: original by Nila122, edited for male and v3 bases by bluecarrot16, Jump/Sit/Emote/Run/Revised Combat by JaidynReiman
+
+hair/plain  (used by: hero)
+  Authors: JaidynReiman, Manuel Riecke (MrBeast), Joe White
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  https://opengameart.org/content/ponytail-and-plain-hairstyles
+  https://opengameart.org/content/lpc-expanded-hair
+
+hat/accessory/horns_upward  (used by: orc_shaman)
+  Authors: bluecarrot16
+  Licenses: OGA-BY 3.0
+  https://opengameart.org/content/lpc-helmets
+  https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+
+hat/cloth/hood  (used by: orc_rogue, skeleton_rogue)
+  Authors: Johannes Sjölund (wulax), JaidynReiman
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+  Notes: Brown hood by Wulax, original black/white recolors by ??, mapped to idle/run/jump/revised combat by JaidynReiman, along with additional recolors.
+
+hat/helmet/nasal  (used by: skeleton_warrior)
+  Authors: bluecarrot16
+  Licenses: CC-BY 3.0, CC-BY 4.0, OGA-BY 3.0, GPL 2.0, GPL 3.0
+  https://opengameart.org/content/lpc-helmets
+  https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+
+hat/helmet/spangenhelm_viking  (used by: orc_warrior)
+  Authors: bluecarrot16
+  Licenses: CC-BY 3.0, CC-BY 4.0, OGA-BY 3.0, GPL 2.0, GPL 3.0
+  https://opengameart.org/content/lpc-helmets
+  https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+
+hat/magic/wizard  (used by: skeleton_mage)
+  Authors: Michael Whitlock (bigbeargames), Tuomo Untinen (reemax), JaidynReiman
+  Licenses: CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+  https://opengameart.org/content/lpc-items-and-game-effects
+  https://opengameart.org/content/lpc-pointed-hats
+  https://opengameart.org/content/lpc-expanded-hats-facial-helmets
+  Notes: Original Wizard Hat and Recolors by bigbeargames and reemax; split into separate layers with new recolors by JaidynReiman
+
+head/heads/human/male  (used by: hero)
+  Authors: bluecarrot16, Benjamin K. Smith (BenCreating), Stephen Challener (Redshrike)
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  https://opengameart.org/content/lpc-character-bases
+  Notes: original head by Redshrike, tweaks by BenCreating, modular version by bluecarrot16
+
+head/heads/orc/male  (used by: orc, orc_warrior, orc_rogue, orc_shaman)
+  Authors: bluecarrot16, Matthew Krohn (makrohn), Stephen Challener (Redshrike), Zi Ye
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/four-characters-my-lpc-entries
+  https://opengameart.org/content/sinbad-the-ogre
+  https://opengameart.org/content/lpc-male-sheets
+  https://opengameart.org/content/lpc-character-bases
+  Notes: Sinbad the ogre design by Zi Ye, original 4-direction sprite by Redshrike, additional hurt/cast animations by makrohn, headless version by bluecarrot16
+
+head/heads/skeleton  (used by: skeleton, skeleton_mage, skeleton_rogue, skeleton_warrior)
+  Authors: bluecarrot16, Napsio, JaidynReiman, Johannes Sjölund (wulax), Stephen Challener (Redshrike)
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  https://opengameart.org/content/lpc-skeleton
+  https://opengameart.org/content/lpc-character-bases
+
+legs/armour/plate  (used by: orc_warrior)
+  Authors: bluecarrot16, JaidynReiman, Michael Whitlock (bigbeargames), Matthew Krohn (makrohn), Johannes Sjölund (wulax)
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  Notes: reduced to 7 colors an adapted to v3 bases by bluecarrot16, climb/jump/sit/emote/run by JaidynReiman
+
+legs/pants/male  (used by: hero, orc, orc_rogue, orc_shaman)
+  Authors: bluecarrot16, JaidynReiman, ElizaWy, Matthew Krohn (makrohn), Johannes Sjölund (wulax), Stephen Challener (Redshrike)
+  Licenses: OGA-BY 3.0, GPL 3.0, CC-BY-SA 3.0
+  https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  https://opengameart.org/content/lpc-expanded-pants
+  Notes: original male pants by wulax, recolors and edits to v3 base by bluecarrot16, climb/jump/run/sit/emotes/revised combat by JaidynReiman based on ElizaWy's LPC Revised
+
+shadow  (used by: hero, orc, orc_warrior, skeleton, skeleton_mage, orc_rogue, orc_shaman, skeleton_rogue, skeleton_warrior)
+  Authors: drjamgo@hotmail.com, JaidynReiman
+  Licenses: CC0
+  https://opengameart.org/content/shadow-for-lpc-sprite
+  Notes: Original by Dr. Jamgo, jump/sit/emote/run/revised combat by JaidynReiman
+
+shield/heater/revised/wood  (used by: hero, skeleton_warrior)
+  Authors: bluecarrot16, Sander Frenken (castelonia), ElizaWy, JaidynReiman
+  Licenses: OGA-BY 3.0
+  https://opengameart.org/content/lpc-shields
+
+torso/armour/leather  (used by: hero, orc, orc_rogue)
+  Authors: Johannes Sjölund (wulax), bluecarrot16, JaidynReiman
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  https://opengameart.org/content/lpc-clothing-updates
+  https://opengameart.org/content/lpc-expanded-armor
+  Notes: adapted to v3 bases by bluecarrot16, reduced colors and climb/emote/jump by JaidynReiman
+
+torso/armour/plate/male  (used by: orc_warrior, skeleton_warrior)
+  Authors: Napsio (Vitruvian Studio), JaidynReiman, bluecarrot16, Michael Whitlock (bigbeargames), Johannes Sjölund (wulax)
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  https://opengameart.org/content/lpc-combat-armor-for-women
+  Notes: original by wulax, recolor by bigbeargames, color reduced to 7 colors and adapted to v3 bases by bluecarrot16, run/jump/sit/climb/revised combat by JaidynReiman, reduced colors to 6 (based on Napsio's Vitruvian)
+
+weapon/blunt/mace  (used by: orc)
+  Authors: Johannes Sjölund (wulax), bluecarrot16
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  https://opengameart.org/content/lpc-extended-weapon-animations
+
+weapon/blunt/waraxe  (used by: orc_warrior)
+  Authors: Benjamin K. Smith (BenCreating), bluecarrot16, Sander Frenken (castelonia)
+  Licenses: CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-medieval-weapons
+
+weapon/magic/gnarled  (used by: skeleton_mage, orc_shaman)
+  Authors: bluecarrot16
+  Licenses: OGA-BY 3.0+, GPL 3.0, CC-BY 4.0
+  https://opengameart.org/content/lpc-more-weapons
+
+weapon/sword/arming  (used by: hero, skeleton, skeleton_warrior)
+  Authors: ElizaWy; walk and down by JaidynReiman
+  Licenses: OGA-BY 3.0
+  https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword
+  https://opengameart.org/content/lpc-expanded-sit-run-jump-more
+
+weapon/sword/dagger  (used by: orc_rogue, skeleton_rogue)
+  Authors: bluecarrot16, Johannes Sjölund (wulax), Matthew Krohn (makrohn)
+  Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 3.0
+  https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
+  https://opengameart.org/content/lpc-extended-weapon-animations
