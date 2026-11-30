@@ -5,9 +5,9 @@ const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 const OPTIONS_SCENE := preload("res://scenes/ui/options.tscn")
 
 @onready var panel: Control = %Panel
-@onready var resume_button: Button = %ResumeButton
-@onready var options_button: Button = %OptionsButton
-@onready var quit_button: Button = %QuitButton
+@onready var resume_button: BaseButton = %ResumeButton
+@onready var options_button: BaseButton = %OptionsButton
+@onready var quit_button: BaseButton = %QuitButton
 
 var _options: OptionsScreen
 
