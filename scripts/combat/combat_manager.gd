@@ -105,7 +105,7 @@ func play_card(card: Card, target: MapEntity = null) -> void:
 			return
 
 	if hero.spend_energy(card.data.cost):
-		# before effects, a kill removes the target
+		# before a kill removes it
 		if card.data.type == CardData.CardType.ATTACK and target:
 			attacked.emit(hero, target)
 		var context := EffectContext.new(hero, target)

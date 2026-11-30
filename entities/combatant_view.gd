@@ -5,7 +5,7 @@ signal hovered(combatant: Combatant)
 signal unhovered(combatant: Combatant)
 
 var combatant: Combatant
-var _health: int # to flash on damage
+var _health: int # for hit flash
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_bar: HealthBar = %HealthBar
