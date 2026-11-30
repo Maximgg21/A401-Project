@@ -132,7 +132,7 @@ func get_entity_at(cell: Vector2i) -> MapEntity:
 
 
 func can_enter(entity: MapEntity, cell: Vector2i) -> bool:
-	if _entity_at.has(cell):
+	if _entity_at.has(cell) or map.props.has(cell):
 		return false
 	# TODO: also reject chasm/bars (allow flying over chasms) using entity.movement_type
 	return _is_floor(cell)
@@ -219,6 +219,8 @@ func _blocked_cells(except: MapEntity) -> Dictionary:
 	for cell in _entity_at:
 		if _entity_at[cell] != except:
 			blocked[cell] = true
+	for cell in map.props:
+		blocked[cell] = true
 	return blocked
 
 

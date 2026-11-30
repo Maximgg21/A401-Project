@@ -159,6 +159,7 @@ func to_template() -> RoomTemplate:
 	result.tile_indices = indices
 	result.player_spawns.assign(player_spawns)
 	result.enemy_spawns.assign(enemy_spawns)
+	result.props = map.props
 	return result
 
 
