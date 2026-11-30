@@ -21,7 +21,7 @@ const QUADRANTS := [
 	{ "offset": Vector2i(1, 1), "v": Vector2i(0, 1), "h": Vector2i(1, 0), "c": Vector2i(1, 1) }, # SE
 ]
 
-#which atlas tiles to draw, swap this for a different tileset
+# swap for another tileset
 @export var skin: TileSkin = preload("res://data/tilesets/craftpix_skin.tres")
 
 var map_tiles: Array[MapTile]
@@ -39,7 +39,7 @@ func _ready() -> void:
 	if skin.tile_set:
 		for layer in [floor_layer, close_wall_layer, far_wall_layer, singleton_layer]:
 			layer.tile_set = skin.tile_set
-	# above the far walls so torches show on the wall faces
+	# torches over wall faces
 	props_layer.name = "Props"
 	props_layer.z_index = 3
 	add_child(props_layer)
@@ -92,7 +92,7 @@ func render_floor(pos: Vector2i, tile: MapTile):
 		render_edges(pos)
 
 
-# floor next to water or a chasm gets a raised edge, drawn over the water or chasm so its outside shows
+# raised edge on floor by water/chasm
 func render_edges(pos: Vector2i) -> void:
 	var base := pos * RENDER_SCALE
 	for q in 4:
@@ -113,11 +113,11 @@ func render_water(pos: Vector2i) -> void:
 	for oy in RENDER_SCALE:
 		for ox in RENDER_SCALE:
 			floor_layer.set_cell(base + Vector2i(ox, oy), skin.water_source, skin.water, skin.water_alternative)
-	# the floor to the north is raised, so its side shows over the top of the water
+	# floor's side above water
 	if is_floor(pos + NORTH) and not skin.shore_nw.is_empty():
 		for ox in RENDER_SCALE:
 			singleton_layer.set_cell(base + Vector2i(ox, 0), skin.water_source, skin.water_ledge)
-	# the bottom row is never under a ledge, so ripples go there
+	# ripples on the bottom row
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(pos)
 	if rng.randf() < skin.ripple_chance:
@@ -126,7 +126,7 @@ func render_water(pos: Vector2i) -> void:
 
 
 func pick_floor(plain: Vector2i, details: Array[Vector2i], cell: Vector2i) -> Vector2i:
-	# seeded by the cell so the floor looks the same every time the map is drawn
+	# same floor every redraw
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(cell)
 	if details.is_empty() or rng.randf() > skin.detail_chance:
@@ -144,7 +144,7 @@ func render_wall(pos: Vector2i) -> void:
 	var base := pos * RENDER_SCALE
 	var south_open := is_open(pos + SOUTH)
 	var layer := far_wall_layer if is_floor(pos + SOUTH) else close_wall_layer
-	# nothing south of the bottom row can see a face, so it's drawn low and doesn't cover the floor above
+	# bottom row: low wall, doesn't hide combatants
 	var low := pos.y == map_height - 1
 
 	# Cap: all four quadrants, raised above the footprint.
@@ -156,7 +156,7 @@ func render_wall(pos: Vector2i) -> void:
 
 	if low:
 		return
-	# the wall below is drawn low, so fill the footprint its cap used to cover
+	# fill gap above the low wall
 	if pos.y == map_height - 2 and not south_open:
 		for q in 4:
 			var def: Dictionary = QUADRANTS[q]
@@ -189,7 +189,7 @@ func render_chasm(pos: Vector2i) -> void:
 	for oy in RENDER_SCALE:
 		for ox in RENDER_SCALE:
 			floor_layer.set_cell(base + Vector2i(ox, oy), skin.source_id, skin.chasm)
-	# the floor to the north is raised, so its side shows at the top of the chasm
+	# floor's side above chasm
 	if is_floor(pos + NORTH) and not skin.cliff_nw.is_empty():
 		for ox in RENDER_SCALE:
 			singleton_layer.set_cell(base + Vector2i(ox, 0), skin.source_id, skin.cliff_face)

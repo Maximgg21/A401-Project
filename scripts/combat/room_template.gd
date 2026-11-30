@@ -7,4 +7,4 @@ extends Resource
 @export var tile_indices: PackedInt32Array # width * height indices into the palette
 @export var player_spawns: Array[Vector2i]
 @export var enemy_spawns: Array[Vector2i]
-@export var props: Dictionary[Vector2i, PackedScene] = { } # props block their cell, put torches on walls
+@export var props: Dictionary[Vector2i, PackedScene] = { } # block their cell
