@@ -4,7 +4,7 @@ extends Camera2D
 # TODO:
 #remove input in hud while panning
 
-@export var start_zoom := 2.0
+@export var start_zoom := 1.5
 @export var min_zoom := 1.0
 @export var max_zoom := 4.0
 @export var zoom_step := 1.25
@@ -18,7 +18,8 @@ var _tween: Tween
 
 func setup(renderer: MapRenderer) -> void:
 	_bounds = renderer.map_global_rect().grow_individual(margin.x, margin.y, margin.x, margin.y)
-	global_position = _bounds.get_center() + center_offset
+	zoom = Vector2.ONE * start_zoom
+	global_position = _clamped(_bounds.get_center() + center_offset)
 	#TODO: center on the hero if map exceeds a certain size
 
 
