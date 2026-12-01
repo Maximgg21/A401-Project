@@ -15,9 +15,11 @@ func setup(new_combatant: Combatant) -> void:
 	input_pickable = true
 	combatant = new_combatant
 	combatant.health_changed.connect(_on_health_changed)
+	combatant.block_changed.connect(_on_block_changed)
 	combatant.died.connect(_on_died)
 	_health = combatant.current_health
 	_on_health_changed()
+	_on_block_changed()
 	sprite.sprite_frames = combatant.data.sprite
 
 
@@ -26,6 +28,10 @@ func _on_health_changed() -> void:
 		_flash()
 	_health = combatant.current_health
 	health_bar.set_health(combatant.current_health, combatant.max_health)
+
+
+func _on_block_changed() -> void:
+	health_bar.set_block(combatant.block)
 
 
 func _flash() -> void:
