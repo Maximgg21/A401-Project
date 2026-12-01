@@ -5,6 +5,7 @@ const STARTER_HERO: HeroData = preload("res://data/heroes/starter_hero.tres")
 var rng := RandomNumberGenerator.new()
 var deck: Array[Card]
 var hero: Hero
+var room: RoomTemplate # picked in the room menu
 
 
 func _ready() -> void:

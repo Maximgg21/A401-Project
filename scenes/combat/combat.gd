@@ -18,6 +18,8 @@ var _right_press_at: Vector2
 
 func _ready() -> void:
 	add_child(PAUSE_MENU.instantiate())
+	if RunState.room:
+		test_room = RunState.room
 	# TODO: have this choose a spawn point in the template with rng
 	var hero_start = test_room.player_spawns[0]
 	var enemy_start = test_room.enemy_spawns[0]
