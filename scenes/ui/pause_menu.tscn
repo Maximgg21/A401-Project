@@ -1,6 +1,19 @@
 [gd_scene format=3 uid="uid://bmxbj67rn18mb"]
 
 [ext_resource type="Script" uid="uid://cmfv82w2makxs" path="res://scenes/ui/pause_menu.gd" id="1_pause"]
+[ext_resource type="Texture2D" uid="uid://dxguobud18165" path="res://assets/art/ui/ingamepausebg.png" id="2_ht4ye"]
+[ext_resource type="Texture2D" uid="uid://lc2all4k7h48" path="res://assets/art/ui/resumebut.png" id="3_7yca1"]
+[ext_resource type="Texture2D" uid="uid://vva8100e1lbu" path="res://assets/art/ui/resumebutpressed.png" id="4_lrbnh"]
+[ext_resource type="Texture2D" uid="uid://ub28g4gdj7ss" path="res://assets/art/ui/resumebuthover.png" id="5_6qnem"]
+[ext_resource type="Texture2D" uid="uid://c3nps4cndsmuy" path="res://assets/art/ui/optionsbut.png" id="6_ynwdf"]
+[ext_resource type="Texture2D" uid="uid://4ei6nhkr1sno" path="res://assets/art/ui/optionsbutpressed.png" id="7_p4b6u"]
+[ext_resource type="Texture2D" uid="uid://dypi80ag3kktn" path="res://assets/art/ui/optionsbuthover.png" id="8_3fvc3"]
+[ext_resource type="Texture2D" uid="uid://5ra755mvaar" path="res://assets/art/ui/mainmenubut.png" id="9_kk5q1"]
+[ext_resource type="Texture2D" uid="uid://dws4b4keyu1l4" path="res://assets/art/ui/mainmenubutpressed.png" id="10_ukr1j"]
+[ext_resource type="Texture2D" uid="uid://dccl7dxddnbgk" path="res://assets/art/ui/mainmenubuthover.png" id="11_0q18a"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qxki4"]
+texture = ExtResource("2_ht4ye")
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=2086810694]
 script = ExtResource("1_pause")
@@ -32,40 +45,45 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Box" type="PanelContainer" parent="Panel/Center" unique_id=946870000]
-custom_minimum_size = Vector2(360, 0)
+custom_minimum_size = Vector2(400, 332)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_qxki4")
 
 [node name="Margin" type="MarginContainer" parent="Panel/Center/Box" unique_id=991223708]
 layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 28
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 28
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 56
 
 [node name="Layout" type="VBoxContainer" parent="Panel/Center/Box/Margin" unique_id=1417878939]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 22
+alignment = 1
 
-[node name="Title" type="Label" parent="Panel/Center/Box/Margin/Layout" unique_id=773513908]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Paused"
-horizontal_alignment = 1
-
-[node name="ResumeButton" type="Button" parent="Panel/Center/Box/Margin/Layout" unique_id=738801560]
+[node name="ResumeButton" type="TextureButton" parent="Panel/Center/Box/Margin/Layout" unique_id=246929576]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-text = "Resume"
+texture_normal = ExtResource("3_7yca1")
+texture_pressed = ExtResource("4_lrbnh")
+texture_hover = ExtResource("5_6qnem")
+stretch_mode = 5
 
-[node name="OptionsButton" type="Button" parent="Panel/Center/Box/Margin/Layout" unique_id=1216469935]
+[node name="OptionsButton" type="TextureButton" parent="Panel/Center/Box/Margin/Layout" unique_id=2009796873]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-text = "Options"
+texture_normal = ExtResource("6_ynwdf")
+texture_pressed = ExtResource("7_p4b6u")
+texture_hover = ExtResource("8_3fvc3")
+stretch_mode = 5
 
-[node name="QuitButton" type="Button" parent="Panel/Center/Box/Margin/Layout" unique_id=476092894]
+[node name="QuitButton" type="TextureButton" parent="Panel/Center/Box/Margin/Layout" unique_id=72102789]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-text = "Quit"
+texture_normal = ExtResource("9_kk5q1")
+texture_pressed = ExtResource("10_ukr1j")
+texture_hover = ExtResource("11_0q18a")
+stretch_mode = 5
