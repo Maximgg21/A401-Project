@@ -17,6 +17,7 @@ signal entity_removed(entity: MapEntity, cell: Vector2i)
 signal combat_ended(victory: bool)
 signal reachable_changed(costs: Dictionary)
 signal range_changed(cells: Array[Vector2i])
+signal attacked(attacker: MapEntity, target: MapEntity)
 signal hero_selection_changed(seleted: bool)
 
 const ORC := preload("res://data/enemies/orc.tres")
@@ -70,13 +71,16 @@ func _run_enemy_turn() -> void:
 		if state != State.ENEMY_TURN:
 			return
 		e.start_turn()
-		var path := _plan_move(e, hero, e.movement)
+		var path := _plan_move(e, hero, e.movement, e.enemy_data.attack_range)
 		for cell in path:
 			move_entity(e, cell)
 		await get_tree().create_timer(0.3 + path.size() * MapEntities.MOVE_TIME).timeout
-		if _is_adjacent(get_cell_of(e), get_cell_of(hero)):
-			hero.take_damage(e.enemy_data.damage)
+		if _distance(get_cell_of(e), get_cell_of(hero)) <= e.enemy_data.attack_range:
+			attacked.emit(e, hero)
+			# hit lands mid-swing
 			await get_tree().create_timer(0.3).timeout
+			hero.take_damage(e.enemy_data.damage)
+			await get_tree().create_timer(0.35).timeout
 
 
 func start_turn() -> void:
@@ -103,6 +107,9 @@ func play_card(card: Card, target: MapEntity = null) -> void:
 			return
 
 	if hero.spend_energy(card.data.cost):
+		# before a kill removes it
+		if card.data.type == CardData.CardType.ATTACK and target:
+			attacked.emit(hero, target)
 		var context := EffectContext.new(hero, target)
 		for effect in card.data.effects:
 			effect.apply(context)
@@ -268,25 +275,27 @@ func move_hero(target: Vector2i) -> void:
 
 func update_intents() -> void:
 	for e in get_enemies():
-		var path := _plan_move(e, hero, e.speed)
+		var path := _plan_move(e, hero, e.speed, e.enemy_data.attack_range)
 		var end_cell: Vector2i = get_cell_of(e) if path.is_empty() else path.back()
-		if _is_adjacent(end_cell, get_cell_of(hero)):
-			e.set_intent(Enemy.Intent.ATTACK)
+		if _distance(end_cell, get_cell_of(hero)) <= e.enemy_data.attack_range:
+			e.set_intent(Enemy.Intent.ATTACK, path.size())
 		else:
-			e.set_intent(Enemy.Intent.MOVE)
+			e.set_intent(Enemy.Intent.MOVE, path.size())
 
 
-func _plan_move(mover: Combatant, target: MapEntity, budget: int) -> Array[Vector2i]:
+func _plan_move(mover: Combatant, target: MapEntity, budget: int, reach: int) -> Array[Vector2i]:
 	var path: Array[Vector2i] = []
 	var start := get_cell_of(mover)
+	# already in range
+	if _distance(start, get_cell_of(target)) <= reach:
+		return path
 	# Search with no movement limit so walls don't trap it, then cut the path at the budget
 	var result := _pathfinder.find_reachable_tiles(map, start, 999, mover, _blocked_cells(mover))
 	var costs: Dictionary[Vector2i, int] = result.costs
 	var goal := start
 	var best := -1
-	for direction in CombatPathfinder.DIRECTIONS:
-		var cell := get_cell_of(target) + direction
-		if costs.has(cell) and (best == -1 or costs[cell] < best):
+	for cell in costs:
+		if _distance(cell, get_cell_of(target)) <= reach and (best == -1 or costs[cell] < best):
 			goal = cell
 			best = costs[cell]
 	if best == -1:
@@ -316,10 +325,6 @@ func hide_range() -> void:
 	var cells: Array[Vector2i] = []
 	range_changed.emit(cells)
 	refresh_reachable()
-
-
-func _is_adjacent(a: Vector2i, b: Vector2i) -> bool:
-	return _distance(a, b) == 1
 
 
 func _distance(a: Vector2i, b: Vector2i) -> int:

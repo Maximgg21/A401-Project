@@ -15,6 +15,7 @@ func setup(manager: CombatManager, renderer: MapRenderer) -> void:
 	_renderer = renderer
 	manager.entity_moved.connect(_on_entity_moved)
 	manager.entity_removed.connect(_on_entity_removed)
+	manager.attacked.connect(_on_attacked)
 
 
 # Call after the entity has been placed, so the view can snap to its cell.
@@ -47,6 +48,13 @@ func _walk(view: CombatantView, from: Vector2i) -> void:
 		from = to
 	_paths.erase(view)
 	view.play_walk(Vector2.ZERO)
+
+
+func _on_attacked(attacker: MapEntity, target: MapEntity) -> void:
+	var view: CombatantView = _views.get(attacker)
+	var target_view: CombatantView = _views.get(target)
+	if view and target_view:
+		view.play_attack(target_view.global_position)
 
 
 func _on_entity_removed(entity: MapEntity, _cell: Vector2i) -> void:

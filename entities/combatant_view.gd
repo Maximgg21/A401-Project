@@ -6,6 +6,7 @@ signal unhovered(combatant: Combatant)
 signal clicked(combatant: Combatant)
 
 var combatant: Combatant
+var _health: int # for hit flash
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health_bar: HealthBar = %HealthBar
@@ -16,12 +17,22 @@ func setup(new_combatant: Combatant) -> void:
 	combatant = new_combatant
 	combatant.health_changed.connect(_on_health_changed)
 	combatant.died.connect(_on_died)
+	_health = combatant.current_health
 	_on_health_changed()
 	sprite.sprite_frames = combatant.data.sprite
 
 
 func _on_health_changed() -> void:
+	if combatant.current_health < _health:
+		_flash()
+	_health = combatant.current_health
 	health_bar.set_health(combatant.current_health, combatant.max_health)
+
+
+func _flash() -> void:
+	# hover uses modulate
+	sprite.self_modulate = Color(1, 0.35, 0.35)
+	create_tween().tween_property(sprite, "self_modulate", Color.WHITE, 0.3)
 
 
 func _on_died() -> void:
@@ -35,6 +46,21 @@ func play_death() -> void:
 	if sprite.sprite_frames.has_animation("death"):
 		sprite.play("death")
 		await sprite.animation_finished
+
+
+func play_attack(target: Vector2) -> void:
+	if not sprite.sprite_frames.has_animation("attack"):
+		return
+	face(target)
+	sprite.play("attack")
+	await sprite.animation_finished
+	if combatant.current_health > 0:
+		sprite.play("idle")
+
+
+func face(target: Vector2) -> void:
+	if target.x != global_position.x:
+		sprite.flip_h = target.x < global_position.x
 
 
 func play_walk(dir: Vector2) -> void:

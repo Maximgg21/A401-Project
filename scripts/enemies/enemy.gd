@@ -9,6 +9,7 @@ enum Intent {
 }
 
 var intent: Intent = Intent.MOVE
+var intent_moves: int # tiles to walk next turn
 var enemy_data: EnemyData:
 	# Convert parent's data: CombatantData into EnemyData
 	get:
@@ -20,6 +21,7 @@ func _init(new_data: EnemyData) -> void:
 	team = Team.ENEMY
 
 
-func set_intent(new_intent: Intent) -> void:
+func set_intent(new_intent: Intent, moves: int = 0) -> void:
 	intent = new_intent
+	intent_moves = moves
 	intent_changed.emit()

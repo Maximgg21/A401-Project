@@ -7,7 +7,7 @@ func _ready() -> void:
 
 # Drag and drop game scene into the () of change_scene_to_file("") when it gets made
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/levels/game.tscn")
+	get_tree().change_scene_to_file("res://scenes/combat/combat.tscn")
 
 
 # GAME SCENE GOES HERE -------------^
