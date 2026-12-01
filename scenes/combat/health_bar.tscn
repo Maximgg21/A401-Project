@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b34wjumuxlwyw" path="res://scenes/combat/health_bar.gd" id="1_02i5y"]
 [ext_resource type="FontFile" uid="uid://ct8pquu7o1cmo" path="res://assets/fonts/Crimson_Text_MSDF/CrimsonText-Bold.ttf" id="2_h8ekb"]
+[ext_resource type="Texture2D" uid="uid://buo7d8qy0osx8" path="res://assets/art/ui/shield.png" id="3_shield"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6okyl"]
 bg_color = Color(0.2784314, 0.05882353, 0.11372549, 1)
@@ -51,3 +52,31 @@ text = "50/100"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
+
+[node name="Shield" type="TextureRect" parent="ProgressBar" unique_id=1402853771]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = -10.0
+offset_top = -2.0
+offset_right = -2.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("3_shield")
+
+[node name="BlockText" type="Label" parent="ProgressBar/Shield" unique_id=1590265841]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("2_h8ekb")
+theme_override_font_sizes/font_size = 7
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cpadskyvtgu6p"]
+
+[ext_resource type="Script" uid="uid://dc5aul7yuob7r" path="res://scripts/cards/card_data.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://ow2y13dbd2nm" path="res://scripts/cards/effects/card_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" uid="uid://cvju87bho4r02" path="res://assets/art/cards/second_wind.png" id="3_art"]
+[ext_resource type="Script" uid="uid://cjyxuo607yfcv" path="res://scripts/cards/effects/heal_effect.gd" id="s_heal"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("s_heal")
+
+[resource]
+script = ExtResource("1_card")
+id = &"second_wind"
+name = "Second Wind"
+cost = 1
+type = 1
+rarity = 1
+art = ExtResource("3_art")
+effects = Array[ExtResource("2_effect")]([SubResource("e0")])

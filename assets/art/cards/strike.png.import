@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwfa306a6l74q"
-path="res://.godot/imported/strike.webp-f6392d2046581743647706898892179c.ctex"
+uid="uid://dxvhmctx65uxi"
+path="res://.godot/imported/strike.png-58a11b420b5ad81fbd4c72aa03b0e691.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/cards/strike.webp"
-dest_files=["res://.godot/imported/strike.webp-f6392d2046581743647706898892179c.ctex"]
+source_file="res://assets/art/cards/strike.png"
+dest_files=["res://.godot/imported/strike.png-58a11b420b5ad81fbd4c72aa03b0e691.ctex"]
 
 [params]
 

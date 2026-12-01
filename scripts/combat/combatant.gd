@@ -2,6 +2,7 @@ class_name Combatant
 extends MapEntity
 
 signal movement_changed
+signal block_changed
 
 #this represents enemies and allies
 enum Movement {
@@ -13,7 +14,10 @@ enum Movement {
 
 var speed: int # How many movement do I gain every turn
 var movement: int # How many tiles can I move
-var block: int
+var block: int:
+	set(value):
+		block = value
+		block_changed.emit()
 var movement_type: Movement
 var data: CombatantData
 

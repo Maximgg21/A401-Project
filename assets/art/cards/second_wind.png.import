@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxl6oeupv8w3t"
-path="res://.godot/imported/defend.jpg-68fae6dc756744c9ff42a1099f701028.ctex"
+uid="uid://cvju87bho4r02"
+path="res://.godot/imported/second_wind.png-b5fcffce906d1929913d6b15d52367ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/cards/defend.jpg"
-dest_files=["res://.godot/imported/defend.jpg-68fae6dc756744c9ff42a1099f701028.ctex"]
+source_file="res://assets/art/cards/second_wind.png"
+dest_files=["res://.godot/imported/second_wind.png-b5fcffce906d1929913d6b15d52367ec.ctex"]
 
 [params]
 

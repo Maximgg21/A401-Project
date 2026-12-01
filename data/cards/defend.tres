@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://chrygbwyledck"]
 
-[ext_resource type="Texture2D" uid="uid://cxl6oeupv8w3t" path="res://assets/art/cards/defend.jpg" id="1_i5qgj"]
+[ext_resource type="Texture2D" uid="uid://dbvkq6qqdrltw" path="res://assets/art/cards/defend.png" id="1_i5qgj"]
 [ext_resource type="Script" uid="uid://ow2y13dbd2nm" path="res://scripts/cards/effects/card_effect.gd" id="1_xp1y7"]
 [ext_resource type="Script" uid="uid://dc5aul7yuob7r" path="res://scripts/cards/card_data.gd" id="2_i5qgj"]
 [ext_resource type="Script" uid="uid://btof8ivg4xibo" path="res://scripts/cards/effects/block_effect.gd" id="3_3p0sg"]

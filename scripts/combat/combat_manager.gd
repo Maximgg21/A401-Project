@@ -110,7 +110,7 @@ func play_card(card: Card, target: MapEntity = null) -> void:
 		# before a kill removes it
 		if card.data.type == CardData.CardType.ATTACK and target:
 			attacked.emit(hero, target)
-		var context := EffectContext.new(hero, target)
+		var context := EffectContext.new(hero, target, deck)
 		for effect in card.data.effects:
 			effect.apply(context)
 		deck.discard_one(card)

@@ -4,8 +4,16 @@
 [ext_resource type="Script" uid="uid://bgipgy2hqkvs3" path="res://scripts/cards/deck_data.gd" id="2_kx3ku"]
 [ext_resource type="Resource" uid="uid://ddug85frxut1o" path="res://data/cards/strike.tres" id="2_ocs26"]
 [ext_resource type="Resource" uid="uid://chrygbwyledck" path="res://data/cards/defend.tres" id="3_bu4ts"]
+[ext_resource type="Resource" uid="uid://dqxx0r5bbinw1" path="res://data/cards/dash.tres" id="n_dash"]
+[ext_resource type="Resource" uid="uid://bvrq7aew2ls86" path="res://data/cards/heavy_blow.tres" id="n_heavy_blow"]
+[ext_resource type="Resource" uid="uid://cbamyuyh074p5" path="res://data/cards/iron_guard.tres" id="n_iron_guard"]
+[ext_resource type="Resource" uid="uid://b61sfo1ckw1fl" path="res://data/cards/lunge.tres" id="n_lunge"]
+[ext_resource type="Resource" uid="uid://biu7m4ve33g7b" path="res://data/cards/prepare.tres" id="n_prepare"]
+[ext_resource type="Resource" uid="uid://cpadskyvtgu6p" path="res://data/cards/second_wind.tres" id="n_second_wind"]
+[ext_resource type="Resource" uid="uid://dx2hebev2ahx7" path="res://data/cards/spear_thrust.tres" id="n_spear_thrust"]
+[ext_resource type="Resource" uid="uid://8f8ldo13s4v2" path="res://data/cards/throwing_knife.tres" id="n_throwing_knife"]
 
 [resource]
 script = ExtResource("2_kx3ku")
-cards = Array[ExtResource("1_colqg")]([ExtResource("2_ocs26"), ExtResource("2_ocs26"), ExtResource("2_ocs26"), ExtResource("2_ocs26"), ExtResource("2_ocs26"), ExtResource("3_bu4ts"), ExtResource("3_bu4ts"), ExtResource("3_bu4ts"), ExtResource("3_bu4ts"), ExtResource("3_bu4ts")])
+cards = Array[ExtResource("1_colqg")]([ExtResource("2_ocs26"), ExtResource("3_bu4ts"), ExtResource("n_heavy_blow"), ExtResource("n_spear_thrust"), ExtResource("n_throwing_knife"), ExtResource("n_lunge"), ExtResource("n_iron_guard"), ExtResource("n_dash"), ExtResource("n_second_wind"), ExtResource("n_prepare")])
 metadata/_custom_type_script = "uid://bgipgy2hqkvs3"
