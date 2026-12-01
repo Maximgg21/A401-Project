@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cn2gxrmu6jts1" path="res://scenes/map_editor/map_editor.gd" id="1_p4a8s"]
 [ext_resource type="Script" uid="uid://c5s53fo7f2mwb" path="res://scenes/map_editor/map_editor_view.gd" id="2_14mad"]
-[ext_resource type="Resource" uid="uid://b1kxmed4v44yf" path="res://data/rooms/sample_room.tres" id="2_frwdr"]
 [ext_resource type="Script" uid="uid://df2yf4xi6p0cm" path="res://scenes/map_editor/editor_input.gd" id="3_i0iqq"]
 [ext_resource type="Resource" uid="uid://5g4y3qtrcph2" path="res://data/map_tiles/stone_floor.tres" id="3_pwm8t"]
 [ext_resource type="Script" uid="uid://blgcn0a86oeo4" path="res://scripts/combat/map_tile_type.gd" id="4_x6j54"]
@@ -18,7 +17,6 @@
 
 [node name="MapEditor" type="Node2D" unique_id=955155211]
 script = ExtResource("1_p4a8s")
-template = ExtResource("2_frwdr")
 default_type = ExtResource("3_pwm8t")
 available_types = Array[ExtResource("4_x6j54")]([ExtResource("3_pwm8t"), ExtResource("5_bcy58"), ExtResource("6_15css"), ExtResource("7_lq754"), ExtResource("8_uk6pk"), ExtResource("9_7lxt6")])
 
