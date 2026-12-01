@@ -44,7 +44,9 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void: #
-	if event is InputEventMouseButton and event.pressed \
-			and event.button_index == MOUSE_BUTTON_LEFT:
-		var cell := renderer.map_renderer.global_to_logical(get_global_mouse_position())
-		manager.move_hero(cell)
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			var cell := renderer.map_renderer.global_to_logical(get_global_mouse_position())
+			manager.click_cell(cell)
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			manager.set_hero_selected(false)

@@ -18,6 +18,7 @@ signal combat_ended(victory: bool)
 signal reachable_changed(costs: Dictionary)
 signal range_changed(cells: Array[Vector2i])
 signal attacked(attacker: MapEntity, target: MapEntity)
+signal hero_selection_changed(seleted: bool)
 
 const ORC := preload("res://data/enemies/orc.tres")
 
@@ -28,6 +29,7 @@ var hero: Hero
 var enemy: Enemy
 var deck: CombatDeck
 var is_moving := false
+var hero_selected
 
 # lookup tables
 var _cell_of: Dictionary[MapEntity, Vector2i] = { }
@@ -117,6 +119,9 @@ func play_card(card: Card, target: MapEntity = null) -> void:
 
 func _set_state(new_state: State) -> void:
 	state = new_state
+	if new_state != State.PLAYER_TURN:
+		hero_selected = false
+		hero_selection_changed.emit(false)
 	state_changed.emit(new_state)
 	refresh_reachable()
 
@@ -185,6 +190,25 @@ func remove_entity(entity: MapEntity) -> void:
 	entity_removed.emit(entity, cell)
 
 
+func click_cell(cell: Vector2i) -> void:
+	if state != State.PLAYER_TURN or is_moving:
+		return
+	if cell == get_cell_of(hero):
+		set_hero_selected(not hero_selected) # click the hero again to deselect
+	elif hero_selected and _costs.has(cell):
+		move_hero(cell)
+	else:
+		set_hero_selected(false)
+
+
+func set_hero_selected(value: bool) -> void:
+	if hero_selected == value:
+		return
+	hero_selected = value
+	hero_selection_changed.emit(value)
+	refresh_reachable()
+
+
 func _on_entity_died(entity: MapEntity) -> void:
 	## Remove the dead entity from the map and check if the fight is over
 	remove_entity(entity)
@@ -206,7 +230,7 @@ func _end_combat(victory: bool) -> void:
 func refresh_reachable() -> void:
 	_costs = { }
 	_came_from = { }
-	if state == State.PLAYER_TURN and not is_moving:
+	if state == State.PLAYER_TURN and hero_selected and not is_moving:
 		var start := get_cell_of(hero)
 		var result := _pathfinder.find_reachable_tiles(
 			map,
@@ -266,13 +290,7 @@ func _plan_move(mover: Combatant, target: MapEntity, budget: int, reach: int) ->
 	if _distance(start, get_cell_of(target)) <= reach:
 		return path
 	# Search with no movement limit so walls don't trap it, then cut the path at the budget
-	var result := _pathfinder.find_reachable_tiles(
-		map,
-		start,
-		999,
-		mover,
-		_blocked_cells(mover),
-	)
+	var result := _pathfinder.find_reachable_tiles(map, start, 999, mover, _blocked_cells(mover))
 	var costs: Dictionary[Vector2i, int] = result.costs
 	var goal := start
 	var best := -1

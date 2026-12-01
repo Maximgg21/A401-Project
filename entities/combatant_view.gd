@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 signal hovered(combatant: Combatant)
 signal unhovered(combatant: Combatant)
+signal clicked(combatant: Combatant)
 
 var combatant: Combatant
 var _health: int # for hit flash
@@ -78,3 +79,11 @@ func _mouse_enter() -> void:
 func _mouse_exit() -> void:
 	sprite.modulate = Color.WHITE
 	unhovered.emit(combatant)
+
+
+func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed \
+			and event.button_index == MOUSE_BUTTON_LEFT:
+		get_viewport().set_input_as_handled()
+		# Combat._unhandled_input wpuld be able to see this otherwise
+		clicked.emit(combatant)
