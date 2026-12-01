@@ -12,6 +12,9 @@ const PAUSE_MENU := preload("res://scenes/ui/pause_menu.tscn")
 @export var hud: CombatHud
 @export var camera: CombatCamera
 
+var _hovered: Combatant
+var _right_press_at: Vector2
+
 
 func _ready() -> void:
 	add_child(PAUSE_MENU.instantiate())
@@ -37,16 +40,38 @@ func _ready() -> void:
 	enemy_view.unhovered.connect(hud._on_target_unhovered)
 	hero_view.hovered.connect(hud._on_target_hovered)
 	hero_view.unhovered.connect(hud._on_target_unhovered)
+	for view in [hero_view, enemy_view]:
+		view.hovered.connect(_on_hovered)
+		view.unhovered.connect(_on_unhovered)
 
 	camera.setup(renderer.map_renderer)
 
 	manager.start_combat()
 
 
-func _unhandled_input(event: InputEvent) -> void: #
-	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_LEFT:
+func _unhandled_input(event: InputEvent) -> void:
+	var mouse := event as InputEventMouseButton
+	if not mouse:
+		return
+	if mouse.button_index == MOUSE_BUTTON_LEFT and mouse.pressed:
+		# sprites reach into the tile above, so use hover, not the cell
+		if _hovered == manager.hero:
+			manager.click_cell(manager.get_cell_of(manager.hero))
+		elif _hovered == null:
 			var cell := renderer.map_renderer.global_to_logical(get_global_mouse_position())
 			manager.click_cell(cell)
-		elif event.button_index == MOUSE_BUTTON_RIGHT:
+	elif mouse.button_index == MOUSE_BUTTON_RIGHT:
+		# right drag pans the camera
+		if mouse.pressed:
+			_right_press_at = mouse.position
+		elif mouse.position.distance_to(_right_press_at) < 4:
 			manager.set_hero_selected(false)
+
+
+func _on_hovered(combatant: Combatant) -> void:
+	_hovered = combatant
+
+
+func _on_unhovered(combatant: Combatant) -> void:
+	if _hovered == combatant:
+		_hovered = null
