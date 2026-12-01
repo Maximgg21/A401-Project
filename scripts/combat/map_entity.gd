@@ -32,3 +32,8 @@ func take_damage(amount: int) -> void:
 	health_changed.emit()
 	if was_alive and current_health == 0:
 		died.emit()
+
+
+func heal(amount: int) -> void:
+	current_health = mini(current_health + amount, max_health)
+	health_changed.emit()

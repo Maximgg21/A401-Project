@@ -1,0 +1,4 @@
+Card icons (all *.png in this folder) are from "Dungeon Crawl 32x32 tiles"
+(crawl-tiles Oct-5-2010), the Dungeon Crawl Stone Soup tile set, CC0.
+https://opengameart.org/content/dungeon-crawl-32x32-tiles
+Upscaled 8x and placed on a flat background.
