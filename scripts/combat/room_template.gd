@@ -8,3 +8,4 @@ extends Resource
 @export var player_spawns: Array[Vector2i]
 @export var enemy_spawns: Array[Vector2i]
 @export var props: Dictionary[Vector2i, PackedScene] = { } # block their cell
+@export var enemies: Array[EnemyData] # one per enemy spawn, in order

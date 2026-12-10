@@ -2,11 +2,13 @@ class_name Combat
 extends Node2D
 
 const PAUSE_MENU := preload("res://scenes/ui/pause_menu.tscn")
+const ENEMY_VIEW := preload("res://entities/enemies/enemy_view.tscn")
+const DEFAULT_ENEMY := preload("res://data/enemies/orc.tres")
 
 @export var test_room: RoomTemplate
 @export var manager: CombatManager
 @export var renderer: CombatMapNode
-@export var enemy_view: EnemyView
+@export var units: Node2D
 @export var hero_view: HeroView
 @export var overlay: MovementOverlay
 @export var hud: CombatHud
@@ -22,29 +24,31 @@ func _ready() -> void:
 		test_room = RunState.room
 	# TODO: have this choose a spawn point in the template with rng
 	var hero_start = test_room.player_spawns[0]
-	var enemy_start = test_room.enemy_spawns[0]
 
 	var map := CombatMap.from_template(test_room)
 	manager.setup(map)
 	renderer.load_map(map)
 
 	manager.place_entity(manager.hero, hero_start)
-	manager.place_entity(manager.enemy, enemy_start)
 
 	var entities := renderer.map_entities
 	entities.setup(manager, renderer.map_renderer)
 	entities.bind_view(manager.hero, hero_view)
-	entities.bind_view(manager.enemy, enemy_view)
-	enemy_view.face(hero_view.global_position)
 	overlay.setup(manager, renderer.map_renderer)
+	_connect_view(hero_view)
 
-	enemy_view.hovered.connect(hud._on_target_hovered)
-	enemy_view.unhovered.connect(hud._on_target_unhovered)
-	hero_view.hovered.connect(hud._on_target_hovered)
-	hero_view.unhovered.connect(hud._on_target_unhovered)
-	for view in [hero_view, enemy_view]:
-		view.hovered.connect(_on_hovered)
-		view.unhovered.connect(_on_unhovered)
+	var enemies: Array[EnemyData] = test_room.enemies
+	if enemies.is_empty():
+		enemies = [DEFAULT_ENEMY] # room without a list
+	for i in mini(enemies.size(), test_room.enemy_spawns.size()):
+		var enemy := manager.spawn_enemy(enemies[i], test_room.enemy_spawns[i])
+		if enemy == null:
+			continue
+		var view: EnemyView = ENEMY_VIEW.instantiate()
+		units.add_child(view)
+		entities.bind_view(enemy, view)
+		view.face(hero_view.global_position)
+		_connect_view(view)
 
 	camera.setup(renderer.map_renderer)
 
@@ -77,3 +81,10 @@ func _on_hovered(combatant: Combatant) -> void:
 func _on_unhovered(combatant: Combatant) -> void:
 	if _hovered == combatant:
 		_hovered = null
+
+
+func _connect_view(view: CombatantView) -> void:
+	view.hovered.connect(hud._on_target_hovered)
+	view.unhovered.connect(hud._on_target_unhovered)
+	view.hovered.connect(_on_hovered)
+	view.unhovered.connect(_on_unhovered)

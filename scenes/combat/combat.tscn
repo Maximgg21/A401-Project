@@ -5,18 +5,17 @@
 [ext_resource type="Script" uid="uid://crlbwcqxcpini" path="res://scripts/combat/combat_manager.gd" id="2_ltalu"]
 [ext_resource type="PackedScene" uid="uid://cp6p563x82u7y" path="res://scenes/combat/combat_hud.tscn" id="2_pqpfu"]
 [ext_resource type="PackedScene" uid="uid://dogku6ym3gdjy" path="res://entities/player/hero_view.tscn" id="4_4voa6"]
-[ext_resource type="PackedScene" uid="uid://dhp4fscjgdk1a" path="res://entities/enemies/enemy_view.tscn" id="5_ijgaf"]
 [ext_resource type="PackedScene" uid="uid://bbmpmn6vea6b2" path="res://scenes/combat/combat_map.tscn" id="6_jgg25"]
 [ext_resource type="Script" uid="uid://dn70k2cqmklra" path="res://scenes/combat/movement_overlay.gd" id="8_uakg0"]
 [ext_resource type="Script" uid="uid://crca0h0nw1qhh" path="res://scenes/combat/combat_camera.gd" id="9_8cw2p"]
 
-[node name="Combat" type="Node2D" unique_id=176349451 node_paths=PackedStringArray("manager", "renderer", "enemy_view", "hero_view", "overlay", "hud", "camera")]
+[node name="Combat" type="Node2D" unique_id=176349451 node_paths=PackedStringArray("manager", "renderer", "units", "hero_view", "overlay", "hud", "camera")]
 script = ExtResource("1_6aonj")
 test_room = ExtResource("2_8cw2p")
 manager = NodePath("CombatManager")
 renderer = NodePath("CombatMap")
-enemy_view = NodePath("Enemy")
-hero_view = NodePath("Hero")
+units = NodePath("Units")
+hero_view = NodePath("Units/Hero")
 overlay = NodePath("MovementOverlay")
 hud = NodePath("CanvasLayer/CombatHud")
 camera = NodePath("CombatCamera")
@@ -25,13 +24,12 @@ camera = NodePath("CombatCamera")
 script = ExtResource("2_ltalu")
 metadata/_custom_type_script = "uid://crlbwcqxcpini"
 
-[node name="Hero" parent="." unique_id=1936538729 instance=ExtResource("4_4voa6")]
+[node name="Units" type="Node2D" parent="." unique_id=1873402916]
 z_index = 5
-position = Vector2(555, 219)
+y_sort_enabled = true
 
-[node name="Enemy" parent="." unique_id=789386245 instance=ExtResource("5_ijgaf")]
-z_index = 5
-position = Vector2(428, 221)
+[node name="Hero" parent="Units" unique_id=1936538729 instance=ExtResource("4_4voa6")]
+position = Vector2(555, 219)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=649451520]
 
