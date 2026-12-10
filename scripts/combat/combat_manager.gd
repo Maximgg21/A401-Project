@@ -20,13 +20,10 @@ signal range_changed(cells: Array[Vector2i])
 signal attacked(attacker: MapEntity, target: MapEntity)
 signal hero_selection_changed(seleted: bool)
 
-const ORC := preload("res://data/enemies/orc.tres")
-
 var state: State = State.SETUP
 var map: CombatMap
 var entities: Array[MapEntity]
 var hero: Hero
-var enemy: Enemy
 var deck: CombatDeck
 var is_moving := false
 var hero_selected
@@ -47,10 +44,15 @@ func _ready() -> void:
 
 
 func setup(new_map: CombatMap) -> void:
-	#TODO: Append all EnemyData and other objects to entities
 	map = new_map
-	enemy = Enemy.new(ORC)
+
+
+func spawn_enemy(data: EnemyData, cell: Vector2i) -> Enemy:
+	var enemy := Enemy.new(data)
+	if not place_entity(enemy, cell):
+		return null
 	entities.append(enemy)
+	return enemy
 
 
 func end_turn() -> void:
@@ -114,7 +116,6 @@ func play_card(card: Card, target: MapEntity = null) -> void:
 		for effect in card.data.effects:
 			effect.apply(context)
 		deck.discard_one(card)
-		print(enemy.current_health)
 
 
 func _set_state(new_state: State) -> void:
@@ -245,11 +246,11 @@ func refresh_reachable() -> void:
 	reachable_changed.emit(_costs)
 
 
-func _blocked_cells(except: MapEntity) -> Dictionary:
+func _blocked_cells(except: MapEntity, planned: Dictionary = { }) -> Dictionary:
 	var blocked := { }
-	for cell in _entity_at:
-		if _entity_at[cell] != except:
-			blocked[cell] = true
+	for entity in _cell_of:
+		if entity != except:
+			blocked[planned.get(entity, _cell_of[entity])] = true
 	for cell in map.props:
 		blocked[cell] = true
 	return blocked
@@ -274,23 +275,32 @@ func move_hero(target: Vector2i) -> void:
 
 
 func update_intents() -> void:
+	var planned := { } # where earlier enemies end up
 	for e in get_enemies():
-		var path := _plan_move(e, hero, e.speed, e.enemy_data.attack_range)
+		var path := _plan_move(e, hero, e.speed, e.enemy_data.attack_range, planned)
 		var end_cell: Vector2i = get_cell_of(e) if path.is_empty() else path.back()
+		planned[e] = end_cell
 		if _distance(end_cell, get_cell_of(hero)) <= e.enemy_data.attack_range:
 			e.set_intent(Enemy.Intent.ATTACK, path.size())
 		else:
 			e.set_intent(Enemy.Intent.MOVE, path.size())
 
 
-func _plan_move(mover: Combatant, target: MapEntity, budget: int, reach: int) -> Array[Vector2i]:
+func _plan_move(
+	mover: Combatant,
+	target: MapEntity,
+	budget: int,
+	reach: int,
+	planned: Dictionary = { },
+) -> Array[Vector2i]:
 	var path: Array[Vector2i] = []
 	var start := get_cell_of(mover)
 	# already in range
 	if _distance(start, get_cell_of(target)) <= reach:
 		return path
 	# Search with no movement limit so walls don't trap it, then cut the path at the budget
-	var result := _pathfinder.find_reachable_tiles(map, start, 999, mover, _blocked_cells(mover))
+	var blocked := _blocked_cells(mover, planned)
+	var result := _pathfinder.find_reachable_tiles(map, start, 999, mover, blocked)
 	var costs: Dictionary[Vector2i, int] = result.costs
 	var goal := start
 	var best := -1
@@ -299,13 +309,23 @@ func _plan_move(mover: Combatant, target: MapEntity, budget: int, reach: int) ->
 			goal = cell
 			best = costs[cell]
 	if best == -1:
-		return path
+		goal = _closest_cell(costs, get_cell_of(target)) # no free tile in range
 
 	for cell in _pathfinder.reconstruct_path(result.came_from, start, goal):
 		if costs[cell] > budget:
 			break
 		path.append(cell)
 	return path
+
+
+func _closest_cell(costs: Dictionary[Vector2i, int], to: Vector2i) -> Vector2i:
+	var result: Vector2i = costs.keys()[0]
+	for cell in costs:
+		var closer := _distance(cell, to) < _distance(result, to)
+		var as_close := _distance(cell, to) == _distance(result, to)
+		if closer or (as_close and costs[cell] < costs[result]):
+			result = cell
+	return result
 
 
 func show_range(card: Card) -> void:

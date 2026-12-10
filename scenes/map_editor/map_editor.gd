@@ -38,6 +38,7 @@ var map: CombatMap
 var current_path := ""
 var player_spawns: Array[Vector2i] = []
 var enemy_spawns: Array[Vector2i] = []
+var enemies: Array[EnemyData] = [] # kept on save
 
 var _undo_stack: Array[Step] = []
 var _redo_stack: Array[Step] = []
@@ -97,6 +98,7 @@ func new_map(width: int, height: int, fill_type: MapTileType) -> void:
 	current_path = ""
 	player_spawns.clear()
 	enemy_spawns.clear()
+	enemies.clear()
 	clear_history()
 	map_changed.emit(map)
 	spawns_changed.emit()
@@ -111,6 +113,7 @@ func load_template(source: RoomTemplate) -> Error:
 	current_path = ""
 	player_spawns.assign(source.player_spawns)
 	enemy_spawns.assign(source.enemy_spawns)
+	enemies.assign(source.enemies)
 	_prune_spawns()
 	if default_type == null:
 		default_type = source.tile_palette[0]
@@ -159,6 +162,7 @@ func to_template() -> RoomTemplate:
 	result.tile_indices = indices
 	result.player_spawns.assign(player_spawns)
 	result.enemy_spawns.assign(enemy_spawns)
+	result.enemies.assign(enemies)
 	result.props = map.props
 	return result
 

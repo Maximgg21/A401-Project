@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://entities/objects/crate.tscn" id="14_crate"]
 [ext_resource type="PackedScene" path="res://entities/objects/vase.tscn" id="15_vase"]
 [ext_resource type="PackedScene" path="res://entities/objects/chest.tscn" id="16_chest"]
+[ext_resource type="Script" uid="uid://bkxof0lkpan6c" path="res://scripts/enemies/enemy_data.gd" id="e_type"]
+[ext_resource type="Resource" uid="uid://mpamda82qtpj" path="res://data/enemies/orc.tres" id="e_orc"]
 
 [resource]
 script = ExtResource("1_67llj")
@@ -24,6 +26,7 @@ tile_palette = Array[ExtResource("2_v5xc1")]([ExtResource("3_21ioc"), ExtResourc
 tile_indices = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 2, 2, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 5, 5, 5, 5, 1, 1, 1, 1, 0, 0, 1, 1, 4, 4, 1, 2, 2, 1, 1, 3, 1, 1, 0, 0, 1, 1, 4, 4, 1, 2, 2, 1, 1, 3, 1, 1, 0, 0, 1, 1, 1, 1, 5, 5, 5, 5, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 2, 2, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 player_spawns = Array[Vector2i]([Vector2i(1, 4)])
 enemy_spawns = Array[Vector2i]([Vector2i(12, 5)])
+enemies = Array[ExtResource("e_type")]([ExtResource("e_orc")])
 props = Dictionary[Vector2i, PackedScene]({
 Vector2i(3, 0): ExtResource("10_wall_torch"),
 Vector2i(10, 0): ExtResource("10_wall_torch"),

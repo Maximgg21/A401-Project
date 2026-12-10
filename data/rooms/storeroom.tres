@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" path="res://entities/objects/crate_stack.tscn" id="p_crate_stack"]
 [ext_resource type="PackedScene" path="res://entities/objects/vase.tscn" id="p_vase"]
 [ext_resource type="PackedScene" path="res://entities/objects/wall_torch.tscn" id="p_wall_torch"]
+[ext_resource type="Script" uid="uid://bkxof0lkpan6c" path="res://scripts/enemies/enemy_data.gd" id="e_type"]
+[ext_resource type="Resource" uid="uid://bc2xtevrs2eqy" path="res://data/enemies/skeleton_warrior.tres" id="e_skeleton_warrior"]
+[ext_resource type="Resource" uid="uid://hi3f4uid75dm" path="res://data/enemies/skeleton_rogue.tres" id="e_skeleton_rogue"]
 
 [resource]
 script = ExtResource("1_room")
@@ -23,6 +26,7 @@ tile_palette = Array[ExtResource("2_type")]([ExtResource("3_stone_wall"), ExtRes
 tile_indices = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 player_spawns = Array[Vector2i]([Vector2i(1, 2)])
 enemy_spawns = Array[Vector2i]([Vector2i(13, 2), Vector2i(13, 5), Vector2i(11, 8)])
+enemies = Array[ExtResource("e_type")]([ExtResource("e_skeleton_warrior"), ExtResource("e_skeleton_rogue")])
 props = Dictionary[Vector2i, PackedScene]({
 Vector2i(3, 0): ExtResource("p_wall_torch"),
 Vector2i(11, 0): ExtResource("p_wall_torch"),
