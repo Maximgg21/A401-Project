@@ -1,6 +1,8 @@
 class_name CombatHud
 extends Control
 
+const RESULT_DELAY := 1.0 # let the death play
+
 @export var manager: CombatManager
 
 var selected_card: Card
@@ -12,7 +14,7 @@ var selected_target: Combatant
 @onready var discard_pile_label: Label = %DiscardPileLabel
 @onready var target_arrow: TargetArrow = %TargetArrow
 @onready var end_turn_button: TextureButton = %EndTurnButton
-@onready var result_label: Label = %ResultLabel
+@onready var result_screen: ResultScreen = %ResultScreen
 
 
 func _ready() -> void:
@@ -89,8 +91,8 @@ func _on_combat_ended(victory: bool) -> void:
 	hand_view.hide()
 	hand_view.set_process_input(false)
 	end_turn_button.disabled = true
-	result_label.text = "Victory" if victory else "Defeat"
-	result_label.show()
+	await get_tree().create_timer(RESULT_DELAY).timeout
+	result_screen.open(victory)
 
 
 func _on_piles_changed(draw_count: int, discard_count: int) -> void:

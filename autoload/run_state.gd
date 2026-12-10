@@ -25,3 +25,8 @@ func start_run(custom_seed: int = -1) -> void:
 	for card_data in hero.data.starting_deck.cards:
 		deck.append(Card.new(card_data))
 	print("RunState.start_run done, hero = ", hero)
+
+
+# full health, same deck
+func reset_hero() -> void:
+	hero = Hero.new(hero.hero_data)

@@ -32,7 +32,7 @@ func _add_room(path: String) -> void:
 
 
 func _on_room_pressed(path: String) -> void:
-	RunState.start_run() # fresh hero every fight
+	RunState.reset_hero()
 	RunState.room = load(path)
 	get_tree().change_scene_to_file(COMBAT_PATH)
 
