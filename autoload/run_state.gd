@@ -1,11 +1,14 @@
 extends Node
 
 const STARTER_HERO: HeroData = preload("res://data/heroes/starter_hero.tres")
+const ROOMS_DIR := "res://data/rooms/"
 
 var rng := RandomNumberGenerator.new()
 var deck: Array[Card]
 var hero: Hero
-var room: RoomTemplate # picked in the room menu
+var room: RoomTemplate # Picked on the map
+var map: RunMap
+var map_room: MapRoom # Being fought
 
 
 func _ready() -> void:
@@ -24,9 +27,32 @@ func start_run(custom_seed: int = -1) -> void:
 	deck.clear()
 	for card_data in hero.data.starting_deck.cards:
 		deck.append(Card.new(card_data))
+
+	map = RunMap.new(_load_rooms())
+	map_room = null
+	room = null
 	print("RunState.start_run done, hero = ", hero)
 
 
 # full health, same deck
 func reset_hero() -> void:
 	hero = Hero.new(hero.hero_data)
+
+
+func enter_room(target: MapRoom) -> void:
+	map_room = target
+	room = target.template
+	reset_hero()
+
+
+func clear_room() -> void:
+	if map_room and map_room not in map.path:
+		map.path.append(map_room)
+
+
+func _load_rooms() -> Array[RoomTemplate]:
+	var rooms: Array[RoomTemplate] = []
+	for file in ResourceLoader.list_directory(ROOMS_DIR):
+		if file.ends_with(".tres"):
+			rooms.append(load(ROOMS_DIR + file))
+	return rooms

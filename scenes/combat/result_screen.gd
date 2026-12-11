@@ -3,7 +3,7 @@ extends Control
 
 const CARD := preload("res://scenes/cards/card_view.tscn")
 const CARDS_DIR := "res://data/cards/"
-const ROOM_SELECT_PATH := "res://scenes/ui/room_select.tscn"
+const MAP_PATH := "res://scenes/ui/map_screen.tscn"
 const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 const CHOICES := 3
 
@@ -17,7 +17,7 @@ const CHOICES := 3
 
 
 func _ready() -> void:
-	skip_button.pressed.connect(_change_scene.bind(ROOM_SELECT_PATH))
+	skip_button.pressed.connect(_change_scene.bind(MAP_PATH))
 	retry_button.pressed.connect(_on_retry_pressed)
 	menu_button.pressed.connect(_change_scene.bind(MAIN_MENU_PATH))
 
@@ -30,6 +30,7 @@ func open(victory: bool) -> void:
 	retry_button.visible = not victory
 	menu_button.visible = not victory
 	if victory:
+		RunState.clear_room()
 		for data in _pick_rewards():
 			_add_choice(data)
 	show()
@@ -60,7 +61,7 @@ func _on_choice_input(event: InputEvent, data: CardData) -> void:
 	var mouse := event as InputEventMouseButton
 	if mouse and mouse.button_index == MOUSE_BUTTON_LEFT and mouse.pressed:
 		RunState.deck.append(Card.new(data))
-		_change_scene(ROOM_SELECT_PATH)
+		_change_scene(MAP_PATH)
 
 
 func _on_retry_pressed() -> void:

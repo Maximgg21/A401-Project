@@ -8,7 +8,7 @@ func _ready() -> void:
 # Drag and drop game scene into the () of change_scene_to_file("") when it gets made
 func _on_start_pressed() -> void:
 	RunState.start_run()
-	get_tree().change_scene_to_file("res://scenes/ui/room_select.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/map_screen.tscn")
 
 
 # GAME SCENE GOES HERE -------------^
