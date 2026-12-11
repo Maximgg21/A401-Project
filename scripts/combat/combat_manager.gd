@@ -19,6 +19,7 @@ signal reachable_changed(costs: Dictionary)
 signal range_changed(cells: Array[Vector2i])
 signal attacked(attacker: MapEntity, target: MapEntity)
 signal hero_selection_changed(seleted: bool)
+signal damage_dealt_changed(total: int)
 
 var state: State = State.SETUP
 var map: CombatMap
@@ -27,6 +28,7 @@ var hero: Hero
 var deck: CombatDeck
 var is_moving := false
 var hero_selected
+var damage_this_turn := 0
 
 # lookup tables
 var _cell_of: Dictionary[MapEntity, Vector2i] = { }
@@ -86,11 +88,12 @@ func _run_enemy_turn() -> void:
 
 
 func start_turn() -> void:
+	damage_this_turn = 0
+	damage_dealt_changed.emit(damage_this_turn)
 	hero.start_turn()
 	_set_state(State.PLAYER_TURN)
 	update_intents()
 	deck.draw(5) # TODO: change default to a constant, probably in hero.gd
-
 
 func start_combat() -> void:
 	start_turn()
@@ -113,9 +116,27 @@ func play_card(card: Card, target: MapEntity = null) -> void:
 		if card.data.type == CardData.CardType.ATTACK and target:
 			attacked.emit(hero, target)
 		var context := EffectContext.new(hero, target, deck)
+		var health_before := _hostile_health(target)
 		for effect in card.data.effects:
 			effect.apply(context)
+		_record_damage(health_before - _hostile_health(target))
 		deck.discard_one(card)
+
+
+func _hostile_health(extra: MapEntity = null) -> int:
+	var total := 0
+	for e in entities:
+		total += e.current_health
+	if extra and extra != hero and extra not in entities:
+		total += extra.current_health
+	return total
+
+
+func _record_damage(amount: int) -> void:
+	if amount <= 0:
+		return
+	damage_this_turn += amount
+	damage_dealt_changed.emit(damage_this_turn)
 
 
 func _set_state(new_state: State) -> void:
