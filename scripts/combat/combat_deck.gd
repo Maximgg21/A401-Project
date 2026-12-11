@@ -43,6 +43,12 @@ func discard_one(card: Card) -> void:
 	_emit_changes()
 
 
+func exhaust(card: Card) -> void:
+	## Gone for the rest of the fight
+	hand.erase(card)
+	_emit_changes()
+
+
 func discard_all() -> void:
 	discard_pile.append_array(hand)
 	hand.clear()

@@ -62,6 +62,9 @@ func end_turn() -> void:
 		return
 	if state != State.PLAYER_TURN or is_moving:
 		return
+	_trigger_powers(PowerEffect.Trigger.TURN_END)
+	if state != State.PLAYER_TURN:
+		return # Won at end of turn
 	deck.discard_all()
 	_set_state(State.ENEMY_TURN)
 	await _run_enemy_turn()
@@ -84,6 +87,8 @@ func _run_enemy_turn() -> void:
 			# hit lands mid-swing
 			await get_tree().create_timer(0.3).timeout
 			hero.take_damage(e.enemy_data.damage)
+			if state == State.ENEMY_TURN:
+				_trigger_powers(PowerEffect.Trigger.WHEN_HIT, e)
 			await get_tree().create_timer(0.35).timeout
 
 
@@ -94,6 +99,7 @@ func start_turn() -> void:
 	_set_state(State.PLAYER_TURN)
 	update_intents()
 	deck.draw(5) # TODO: change default to a constant, probably in hero.gd
+	_trigger_powers(PowerEffect.Trigger.TURN_START)
 
 func start_combat() -> void:
 	start_turn()
@@ -115,12 +121,24 @@ func play_card(card: Card, target: MapEntity = null) -> void:
 		# before a kill removes it
 		if card.data.type == CardData.CardType.ATTACK and target:
 			attacked.emit(hero, target)
-		var context := EffectContext.new(hero, target, deck)
+		var context := EffectContext.new(hero, target, deck, self)
 		var health_before := _hostile_health(target)
 		for effect in card.data.effects:
 			effect.apply(context)
 		_record_damage(health_before - _hostile_health(target))
-		deck.discard_one(card)
+		if card.data.type == CardData.CardType.POWER:
+			deck.exhaust(card)
+		else:
+			deck.discard_one(card)
+
+
+func _trigger_powers(trigger: PowerEffect.Trigger, target: MapEntity = null) -> void:
+	var health_before := _hostile_health()
+	var context := EffectContext.new(hero, target, deck, self)
+	for power in hero.powers:
+		if power.trigger == trigger:
+			power.activate(context)
+	_record_damage(health_before - _hostile_health())
 
 
 func _hostile_health(extra: MapEntity = null) -> int:
