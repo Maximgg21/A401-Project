@@ -23,6 +23,10 @@ func _ready() -> void:
 	manager.hero.energy_changed.connect(_on_energy_changed)
 	hand_view.card_clicked.connect(_on_card_clicked)
 	manager.combat_ended.connect(_on_combat_ended)
+	var top_bar := TopBar.new()
+	add_child(top_bar)
+	move_child(top_bar, result_screen.get_index())
+	top_bar.bind(manager)
 
 
 func _input(event: InputEvent) -> void:
