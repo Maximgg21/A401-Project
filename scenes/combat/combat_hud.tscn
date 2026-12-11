@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://65dvx7wqe2gc" path="res://assets/art/ui/icons/card-burn.svg" id="5_xxsmo"]
 [ext_resource type="Script" uid="uid://d4eu1nvcg3wcb" path="res://scenes/combat/target_arrow.gd" id="7_xxsmo"]
 [ext_resource type="PackedScene" path="res://scenes/combat/result_screen.tscn" id="8_result"]
+[ext_resource type="Script" path="res://scenes/combat/power_row.gd" id="9_powers"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_okdr1"]
 load_path = "res://.godot/imported/endturnbut.png-8fb8e76df25b1a0974e24fb9ec6fd48c.ctex"
@@ -148,6 +149,18 @@ unique_name_in_owner = true
 
 [node name="ArrowHead" type="Polygon2D" parent="TargetArrow" unique_id=954950890]
 unique_name_in_owner = true
+
+[node name="PowerRow" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 0
+offset_left = 290.0
+offset_top = 2.0
+offset_right = 1130.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+script = ExtResource("9_powers")
 
 [node name="ResultScreen" parent="." instance=ExtResource("8_result")]
 unique_name_in_owner = true

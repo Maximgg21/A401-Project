@@ -9,4 +9,6 @@ func apply(context: EffectContext) -> void:
 
 
 func get_description() -> String:
+	if amount == 1:
+		return "Draw 1 card"
 	return "Draw %d cards" % amount

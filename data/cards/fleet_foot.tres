@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://zu5lwp68s1n9"]
+
+[ext_resource type="Script" uid="uid://dc5aul7yuob7r" path="res://scripts/cards/card_data.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://ow2y13dbd2nm" path="res://scripts/cards/effects/card_effect.gd" id="2_effect"]
+[ext_resource type="Texture2D" path="res://assets/art/cards/fleet_foot.png" id="3_art"]
+[ext_resource type="Script" path="res://scripts/cards/effects/speed_effect.gd" id="s_speed"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("s_speed")
+amount = 2
+
+[resource]
+script = ExtResource("1_card")
+id = &"fleet_foot"
+name = "Fleet Foot"
+cost = 1
+type = 3
+rarity = 1
+art = ExtResource("3_art")
+effects = Array[ExtResource("2_effect")]([SubResource("e0")])

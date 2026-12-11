@@ -33,3 +33,8 @@ func spend_energy(amount: int) -> bool:
 	current_energy -= amount
 	energy_changed.emit()
 	return true
+
+
+func gain_energy(amount: int) -> void:
+	current_energy += amount
+	energy_changed.emit()

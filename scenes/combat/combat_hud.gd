@@ -15,6 +15,7 @@ var selected_target: Combatant
 @onready var target_arrow: TargetArrow = %TargetArrow
 @onready var end_turn_button: TextureButton = %EndTurnButton
 @onready var result_screen: ResultScreen = %ResultScreen
+@onready var power_row: PowerRow = %PowerRow
 
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func _ready() -> void:
 	manager.hero.energy_changed.connect(_on_energy_changed)
 	hand_view.card_clicked.connect(_on_card_clicked)
 	manager.combat_ended.connect(_on_combat_ended)
+	power_row.bind(manager.hero)
 	var top_bar := TopBar.new()
 	add_child(top_bar)
 	move_child(top_bar, result_screen.get_index())

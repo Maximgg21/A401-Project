@@ -3,6 +3,7 @@ extends MapEntity
 
 signal movement_changed
 signal block_changed
+signal powers_changed
 
 #this represents enemies and allies
 enum Movement {
@@ -20,6 +21,8 @@ var block: int:
 		block_changed.emit()
 var movement_type: Movement
 var data: CombatantData
+var strength: int # Bonus damage on attacks
+var powers: Array[PowerEffect] = []
 
 
 func _init(combatant_data: CombatantData = null) -> void:
@@ -64,3 +67,19 @@ func spend_movement(amount: int) -> bool:
 func gain_movement(amount: int) -> void:
 	movement += amount
 	movement_changed.emit()
+
+
+func gain_speed(amount: int) -> void:
+	speed += amount
+	gain_movement(amount) # Counts this turn too
+	powers_changed.emit()
+
+
+func gain_strength(amount: int) -> void:
+	strength += amount
+	powers_changed.emit()
+
+
+func add_power(power: PowerEffect) -> void:
+	powers.append(power)
+	powers_changed.emit()
