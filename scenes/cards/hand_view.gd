@@ -5,7 +5,7 @@ signal card_clicked(card: Card)
 
 const CARD := preload("res://scenes/cards/card_view.tscn")
 const CARD_SIZE := CardView.SIZE
-const CARD_SCALE := 0.7
+const CARD_SCALE := 0.5
 const MAX_HAND_SIZE := 10
 const SMALL_HAND := { "overlap": 0.85, "angle": 5.0, "drop": 4.0 }
 const FULL_HAND := { "overlap": 0.55, "angle": 3.0, "drop": 3.0 }
