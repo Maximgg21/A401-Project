@@ -19,6 +19,7 @@ var selected_target: Combatant
 
 
 func _ready() -> void:
+	hand_view.source = manager.hero
 	manager.deck.hand_changed.connect(hand_view.display_hand)
 	manager.deck.piles_changed.connect(_on_piles_changed)
 	manager.hero.energy_changed.connect(_on_energy_changed)

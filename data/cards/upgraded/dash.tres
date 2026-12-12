@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/dash.png" id="1_d8p3d"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_licft"]
+[ext_resource type="Script" path="res://scripts/cards/effects/move_effect.gd" id="3_y0fgm"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="4_xsxa7"]
+
+[sub_resource type="Resource" id="Resource_6epth"]
+script = ExtResource("3_y0fgm")
+amount = 6
+
+[resource]
+script = ExtResource("4_xsxa7")
+id = &"dash_plus"
+name = "Dash+"
+cost = 1
+type = 2
+art = ExtResource("1_d8p3d")
+upgraded = true
+effects = Array[ExtResource("2_licft")]([SubResource("Resource_6epth")])

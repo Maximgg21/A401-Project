@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/javelin.png" id="1_ag842"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_t1g4u"]
+[ext_resource type="Script" path="res://scripts/cards/effects/damage_effect.gd" id="3_skkh2"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="4_0io0k"]
+
+[sub_resource type="Resource" id="Resource_rrjxy"]
+script = ExtResource("3_skkh2")
+amount = 14
+
+[resource]
+script = ExtResource("4_0io0k")
+id = &"javelin_plus"
+name = "Javelin+"
+cost = 2
+art = ExtResource("1_ag842")
+upgraded = true
+target_range = 5
+effects = Array[ExtResource("2_t1g4u")]([SubResource("Resource_rrjxy")])

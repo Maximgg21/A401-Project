@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/cards/shield_bash.png" id="3_art"]
 [ext_resource type="Script" uid="uid://cw12sgysghj0y" path="res://scripts/cards/effects/damage_effect.gd" id="s_damage"]
 [ext_resource type="Script" uid="uid://btof8ivg4xibo" path="res://scripts/cards/effects/block_effect.gd" id="s_block"]
+[ext_resource type="Resource" path="res://data/cards/upgraded/shield_bash.tres" id="upgrade"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("s_damage")
@@ -20,4 +21,5 @@ id = &"shield_bash"
 name = "Shield Bash"
 cost = 1
 art = ExtResource("3_art")
+upgrade = ExtResource("upgrade")
 effects = Array[ExtResource("2_effect")]([SubResource("e0"), SubResource("e1")])

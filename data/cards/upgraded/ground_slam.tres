@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/ground_slam.png" id="1_vo27i"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_kvciy"]
+[ext_resource type="Script" path="res://scripts/cards/effects/area_damage_effect.gd" id="3_inkyc"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="4_s42x5"]
+
+[sub_resource type="Resource" id="Resource_2n3rh"]
+script = ExtResource("3_inkyc")
+amount = 11
+radius = 2
+
+[resource]
+script = ExtResource("4_s42x5")
+id = &"ground_slam_plus"
+name = "Ground Slam+"
+cost = 2
+rarity = 1
+art = ExtResource("1_vo27i")
+upgraded = true
+effects = Array[ExtResource("2_kvciy")]([SubResource("Resource_2n3rh")])

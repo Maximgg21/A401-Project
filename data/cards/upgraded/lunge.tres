@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/lunge.png" id="1_tc658"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_lq22o"]
+[ext_resource type="Script" path="res://scripts/cards/effects/damage_effect.gd" id="3_pmete"]
+[ext_resource type="Script" path="res://scripts/cards/effects/move_effect.gd" id="4_mg3hf"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="5_w1gmh"]
+
+[sub_resource type="Resource" id="Resource_a45be"]
+script = ExtResource("3_pmete")
+amount = 8
+
+[sub_resource type="Resource" id="Resource_b6uwr"]
+script = ExtResource("4_mg3hf")
+amount = 3
+
+[resource]
+script = ExtResource("5_w1gmh")
+id = &"lunge_plus"
+name = "Lunge+"
+cost = 1
+art = ExtResource("1_tc658")
+upgraded = true
+effects = Array[ExtResource("2_lq22o")]([SubResource("Resource_a45be"), SubResource("Resource_b6uwr")])

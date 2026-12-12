@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/cards/war_horn.png" id="3_art"]
 [ext_resource type="Script" path="res://scripts/cards/effects/energy_effect.gd" id="s_energy"]
 [ext_resource type="Script" path="res://scripts/cards/effects/power_effect.gd" id="s_power"]
+[ext_resource type="Resource" path="res://data/cards/upgraded/war_horn.tres" id="upgrade"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("s_energy")
@@ -25,4 +26,5 @@ cost = 3
 type = 3
 rarity = 2
 art = ExtResource("3_art")
+upgrade = ExtResource("upgrade")
 effects = Array[ExtResource("2_effect")]([SubResource("e1")])

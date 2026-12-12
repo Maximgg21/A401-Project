@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/spinning_blades.png" id="1_ycs0n"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_66b6c"]
+[ext_resource type="Script" path="res://scripts/cards/effects/area_damage_effect.gd" id="3_7tu66"]
+[ext_resource type="Script" path="res://scripts/cards/effects/power_effect.gd" id="4_bcyw8"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="5_oipke"]
+
+[sub_resource type="Resource" id="Resource_fcusc"]
+script = ExtResource("3_7tu66")
+amount = 6
+
+[sub_resource type="Resource" id="Resource_tltrt"]
+script = ExtResource("4_bcyw8")
+name = "Spinning Blades+"
+icon = ExtResource("1_ycs0n")
+trigger = 1
+effects = Array[ExtResource("2_66b6c")]([SubResource("Resource_fcusc")])
+
+[resource]
+script = ExtResource("5_oipke")
+id = &"spinning_blades_plus"
+name = "Spinning Blades+"
+cost = 2
+type = 3
+rarity = 2
+art = ExtResource("1_ycs0n")
+upgraded = true
+effects = Array[ExtResource("2_66b6c")]([SubResource("Resource_tltrt")])

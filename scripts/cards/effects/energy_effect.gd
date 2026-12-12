@@ -10,5 +10,5 @@ func apply(context: EffectContext) -> void:
 		hero.gain_energy(amount)
 
 
-func get_description() -> String:
+func get_description(_source: Combatant = null) -> String:
 	return "Gain %d energy" % amount

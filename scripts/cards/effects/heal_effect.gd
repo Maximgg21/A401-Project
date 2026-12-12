@@ -8,5 +8,5 @@ func apply(context: EffectContext) -> void:
 	context.source.heal(amount)
 
 
-func get_description() -> String:
+func get_description(_source: Combatant = null) -> String:
 	return "Heal %d HP" % amount

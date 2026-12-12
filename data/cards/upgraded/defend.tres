@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ivw5mjprlvq8"]
+
+[ext_resource type="Texture2D" uid="uid://dbvkq6qqdrltw" path="res://assets/art/cards/defend.png" id="1_pepis"]
+[ext_resource type="Script" uid="uid://ow2y13dbd2nm" path="res://scripts/cards/effects/card_effect.gd" id="2_lbcsy"]
+[ext_resource type="Script" uid="uid://btof8ivg4xibo" path="res://scripts/cards/effects/block_effect.gd" id="3_tiogi"]
+[ext_resource type="Script" uid="uid://dc5aul7yuob7r" path="res://scripts/cards/card_data.gd" id="4_ir525"]
+
+[sub_resource type="Resource" id="Resource_ux6ow"]
+script = ExtResource("3_tiogi")
+amount = 8
+metadata/_custom_type_script = "uid://btof8ivg4xibo"
+
+[resource]
+script = ExtResource("4_ir525")
+id = &"defend_plus"
+name = "Defend+"
+cost = 1
+type = 1
+art = ExtResource("1_pepis")
+upgraded = true
+effects = Array[ExtResource("2_lbcsy")]([SubResource("Resource_ux6ow")])
+metadata/_custom_type_script = "uid://dc5aul7yuob7r"

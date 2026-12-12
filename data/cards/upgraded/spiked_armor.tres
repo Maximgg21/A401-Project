@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/spiked_armor.png" id="1_2f8vg"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_d1xbp"]
+[ext_resource type="Script" path="res://scripts/cards/effects/damage_effect.gd" id="3_2ojqa"]
+[ext_resource type="Script" path="res://scripts/cards/effects/power_effect.gd" id="4_6v37l"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="5_w8v1d"]
+
+[sub_resource type="Resource" id="Resource_0iubw"]
+script = ExtResource("3_2ojqa")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_agwax"]
+script = ExtResource("4_6v37l")
+name = "Spiked Armor+"
+icon = ExtResource("1_2f8vg")
+trigger = 2
+effects = Array[ExtResource("2_d1xbp")]([SubResource("Resource_0iubw")])
+
+[resource]
+script = ExtResource("5_w8v1d")
+id = &"spiked_armor_plus"
+name = "Spiked Armor+"
+cost = 1
+type = 3
+rarity = 1
+art = ExtResource("1_2f8vg")
+upgraded = true
+effects = Array[ExtResource("2_d1xbp")]([SubResource("Resource_agwax")])
