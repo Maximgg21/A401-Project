@@ -1,7 +1,12 @@
 class_name RunMap
 extends RefCounted
 
-const FLOORS := 7
+const FLOORS := 8
+const REST := "rest"
+# Room folder for each floor, a rest floor has no fights
+const TIERS: Array[String] = ["easy", "easy", "normal", "normal", "hard", "hard", REST, "boss"]
+const REST_FLOORS: Array[int] = [2, 3, 4] # Some rooms here are rest sites
+const REST_CHANCE := 0.2
 const COLUMNS := 5
 const PATHS := 5 # Walks from bottom to top
 const MAX_PARENTS := 2 # No big merges
@@ -11,12 +16,12 @@ var floors: Array[Array] = [] # Of MapRoom, left to right
 var path: Array[MapRoom] = [] # Cleared rooms, in order
 var rng := RunState.rng
 
-var _templates: Array[RoomTemplate]
+var _rooms: Dictionary[String, Array] # Tier to templates
 var _grid: Array[Dictionary] = [] # Column to room, per floor
 
 
-func _init(templates: Array[RoomTemplate]) -> void:
-	_templates = templates
+func _init(templates: Dictionary[String, Array]) -> void:
+	_rooms = templates
 	for depth in FLOORS - 1:
 		_grid.append({ })
 	var top := _new_room(FLOORS - 1, floori(COLUMNS / 2.0))
@@ -36,6 +41,7 @@ func _init(templates: Array[RoomTemplate]) -> void:
 		floors.append(_sorted(rooms))
 	var last: Array[MapRoom] = [top]
 	floors.append(last)
+	_space_rests()
 
 
 func choices() -> Array[MapRoom]:
@@ -130,8 +136,48 @@ func _new_room(depth: int, column: int) -> MapRoom:
 	room.depth = depth
 	room.column = column
 	room.x = (column + 0.5 + rng.randf_range(-JITTER, JITTER)) / COLUMNS
-	room.template = _templates[rng.randi_range(0, _templates.size() - 1)]
+	if _is_rest(depth):
+		room.kind = MapRoom.Kind.REST
+	else:
+		room.template = _pick_template(depth)
 	return room
+
+
+func _is_rest(depth: int) -> bool:
+	return TIERS[depth] == REST or (depth in REST_FLOORS and rng.randf() < REST_CHANCE)
+
+
+# No rest site right after another
+func _space_rests() -> void:
+	for depth in REST_FLOORS:
+		for room in floors[depth - 1]:
+			if room.kind != MapRoom.Kind.REST:
+				continue
+			for child in room.next:
+				if child.kind == MapRoom.Kind.REST and child.depth in REST_FLOORS:
+					child.kind = MapRoom.Kind.FIGHT
+					child.template = _pick_template(child.depth)
+
+
+# Not one already on this floor
+func _pick_template(depth: int) -> RoomTemplate:
+	var pool: Array = _rooms[TIERS[depth]]
+	var options: Array[RoomTemplate] = []
+	for template in pool:
+		if not _on_floor(depth, template):
+			options.append(template)
+	if options.is_empty():
+		options.assign(pool)
+	return options[rng.randi_range(0, options.size() - 1)]
+
+
+func _on_floor(depth: int, template: RoomTemplate) -> bool:
+	if depth >= _grid.size():
+		return false
+	for room in _grid[depth].values():
+		if room.template == template:
+			return true
+	return false
 
 
 func _link(from: MapRoom, to: MapRoom) -> MapRoom:

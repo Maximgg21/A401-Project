@@ -78,18 +78,38 @@ func _run_enemy_turn() -> void:
 		if state != State.ENEMY_TURN:
 			return
 		e.start_turn()
-		var path := _plan_move(e, hero, e.movement, e.enemy_data.attack_range)
-		for cell in path:
-			move_entity(e, cell)
-		await get_tree().create_timer(0.3 + path.size() * MapEntities.MOVE_TIME).timeout
-		if _distance(get_cell_of(e), get_cell_of(hero)) <= e.enemy_data.attack_range:
-			attacked.emit(e, hero)
-			# hit lands mid-swing
-			await get_tree().create_timer(0.3).timeout
-			hero.take_damage(e.enemy_data.damage)
-			if state == State.ENEMY_TURN:
-				_trigger_powers(PowerEffect.Trigger.WHEN_HIT, e)
-			await get_tree().create_timer(0.35).timeout
+		if e.will_summon():
+			await _summon(e)
+		else:
+			await _move_and_attack(e)
+		e.end_turn()
+
+
+func _move_and_attack(e: Enemy) -> void:
+	var path := _plan_move(e, hero, e.movement, e.enemy_data.attack_range)
+	for cell in path:
+		move_entity(e, cell)
+	await get_tree().create_timer(0.3 + path.size() * MapEntities.MOVE_TIME).timeout
+	if _distance(get_cell_of(e), get_cell_of(hero)) <= e.enemy_data.attack_range:
+		attacked.emit(e, hero)
+		# hit lands mid-swing
+		await get_tree().create_timer(0.3).timeout
+		hero.take_damage(e.get_damage())
+		if state == State.ENEMY_TURN:
+			_trigger_powers(PowerEffect.Trigger.WHEN_HIT, e)
+		await get_tree().create_timer(0.35).timeout
+
+
+func _summon(e: Enemy) -> void:
+	## Raise minions on the closest free tiles
+	var result := _pathfinder.find_reachable_tiles(map, get_cell_of(e), 3, e, _blocked_cells(e))
+	var costs: Dictionary[Vector2i, int] = result.costs
+	costs.erase(get_cell_of(e))
+	var cells := costs.keys()
+	cells.sort_custom(func(a, b): return costs[a] < costs[b])
+	for i in mini(e.enemy_data.summon_count, cells.size()):
+		spawn_enemy(e.enemy_data.summon, cells[i])
+	await get_tree().create_timer(0.8).timeout
 
 
 func start_turn() -> void:
@@ -252,12 +272,21 @@ func set_hero_selected(value: bool) -> void:
 func _on_entity_died(entity: MapEntity) -> void:
 	## Remove the dead entity from the map and check if the fight is over
 	remove_entity(entity)
+	if entity is Enemy and entity.enemy_data.summon:
+		_kill_raised(entity.enemy_data.summon)
 	if entity == hero:
 		_end_combat(false)
 	elif get_enemies().is_empty():
 		_end_combat(true)
 	else:
 		update_intents()
+
+
+# Minions fall with their master
+func _kill_raised(minion: EnemyData) -> void:
+	for e in get_enemies():
+		if e.enemy_data == minion:
+			e.take_damage(e.current_health + e.block)
 
 
 func _end_combat(victory: bool) -> void:
@@ -316,6 +345,10 @@ func move_hero(target: Vector2i) -> void:
 func update_intents() -> void:
 	var planned := { } # where earlier enemies end up
 	for e in get_enemies():
+		if e.will_summon():
+			planned[e] = get_cell_of(e)
+			e.set_intent(Enemy.Intent.SUMMON)
+			continue
 		var path := _plan_move(e, hero, e.speed, e.enemy_data.attack_range, planned)
 		var end_cell: Vector2i = get_cell_of(e) if path.is_empty() else path.back()
 		planned[e] = end_cell

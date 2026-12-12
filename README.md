@@ -20,6 +20,7 @@ Rules of thumb:
 - A script that belongs to a scene lives **next to that scene**.
 - Any other script goes in `scripts/`.
 - Adding a new card, enemy or relic should only add files under `data/` (plus art in `assets/`).
+- Rooms go in `data/rooms/easy/`, `normal/`, `hard/` or `boss/`. The map uses easy rooms on floors 1-2, normal on 3-4, hard on 5-6, rest sites on floor 7 and the boss room at the top. Floors 3-5 can also have rest sites.
 - Move or rename files in Godot's FileSystem dock, not in Explorer, so references update.
 
 ## Workflow

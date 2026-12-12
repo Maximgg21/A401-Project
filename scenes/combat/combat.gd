@@ -36,19 +36,13 @@ func _ready() -> void:
 	entities.bind_view(manager.hero, hero_view)
 	overlay.setup(manager, renderer.map_renderer)
 	_connect_view(hero_view)
+	manager.entity_placed.connect(_on_entity_placed)
 
 	var enemies: Array[EnemyData] = test_room.enemies
 	if enemies.is_empty():
 		enemies = [DEFAULT_ENEMY] # room without a list
 	for i in mini(enemies.size(), test_room.enemy_spawns.size()):
-		var enemy := manager.spawn_enemy(enemies[i], test_room.enemy_spawns[i])
-		if enemy == null:
-			continue
-		var view: EnemyView = ENEMY_VIEW.instantiate()
-		units.add_child(view)
-		entities.bind_view(enemy, view)
-		view.face(hero_view.global_position)
-		_connect_view(view)
+		manager.spawn_enemy(enemies[i], test_room.enemy_spawns[i])
 
 	camera.setup(renderer.map_renderer)
 
@@ -72,6 +66,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			_right_press_at = mouse.position
 		elif mouse.position.distance_to(_right_press_at) < 4:
 			manager.set_hero_selected(false)
+
+
+# Room enemies and summons
+func _on_entity_placed(entity: MapEntity, _cell: Vector2i) -> void:
+	var enemy := entity as Enemy
+	if enemy == null:
+		return
+	var view: EnemyView = ENEMY_VIEW.instantiate()
+	units.add_child(view)
+	renderer.map_entities.bind_view(enemy, view)
+	view.face(hero_view.global_position)
+	_connect_view(view)
 
 
 func _on_hovered(combatant: Combatant) -> void:

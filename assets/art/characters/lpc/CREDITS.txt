@@ -85,6 +85,15 @@ skeleton_warrior:
   - weapons/shields/heater/shield_heater_revised_wood (color=ulpc.walnut)
   - weapons/sword/weapon_sword_arming (steel)
 
+== Recolors ==
+Made for this game by recoloring the sheets above. They keep the licenses of the sheet they come from.
+  ghoul: skeleton, bones tinted green
+  dread_knight: skeleton_warrior, darkened
+  blood_orc: orc, skin turned red
+  orc_brute: orc_warrior, skin grayed and armor tinted bronze
+  frost_shaman: orc_shaman, skin and cape turned blue
+  lich_lord: skeleton_mage, robes turned crimson and bones tinted gold
+
 == Credits ==
 arms/armour/plate/male  (used by: orc_warrior)
   Authors: Michael Whitlock (bigbeargames), Matthew Krohn (makrohn), Johannes Sjölund (wulax), bluecarrot16, JaidynReiman
