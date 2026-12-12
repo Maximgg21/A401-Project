@@ -5,19 +5,22 @@ extends Camera2D
 #remove input in hud while panning
 
 @export var start_zoom := 1.5
-@export var min_zoom := 1.0
+@export var min_zoom := 0.768 # Three scrolls out from the start
 @export var max_zoom := 4.0
 @export var zoom_step := 1.25
-@export var margin := Vector2(100, 100)
+@export var margin := Vector2(160, 160)
 @export var center_offset := Vector2(0, 40)
+@export var edge_gap := Vector2(16, 56) # Screen px, clears the top bar
 
+var _room: Rect2
 var _bounds: Rect2
 var _dragging := false
 var _tween: Tween
 
 
 func setup(renderer: MapRenderer) -> void:
-	_bounds = renderer.map_global_rect().grow_individual(margin.x, margin.y, margin.x, margin.y)
+	_room = renderer.map_global_rect()
+	_bounds = _room.grow_individual(margin.x, margin.y, margin.x, margin.y)
 	zoom = Vector2.ONE * start_zoom
 	global_position = _clamped(_bounds.get_center() + center_offset)
 	#TODO: center on the hero if map exceeds a certain size
@@ -51,14 +54,11 @@ func _kill_tween() -> void:
 
 
 func _clamped(p: Vector2) -> Vector2:
+	## View stays inside the margin, or the room slides inside the view
 	var half := get_viewport_rect().size / zoom * 0.5
+	var inner := half - edge_gap / zoom
 	for axis in 2:
-		if _bounds.size[axis] <= half[axis] * 2.0:
-			p[axis] = (_bounds.get_center()[axis] + center_offset[axis])
-		else:
-			p[axis] = clampf(
-				p[axis],
-				_bounds.position[axis] + half[axis],
-				_bounds.end[axis] - half[axis],
-			)
+		var low := minf(_bounds.position[axis] + half[axis], _room.end[axis] - inner[axis])
+		var high := maxf(_bounds.end[axis] - half[axis], _room.position[axis] + inner[axis])
+		p[axis] = clampf(p[axis], minf(low, high), maxf(low, high))
 	return p

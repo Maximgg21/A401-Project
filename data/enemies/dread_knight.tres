@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://pcpkjpqf202ph"]
+
+[ext_resource type="Script" uid="uid://bkxof0lkpan6c" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="SpriteFrames" path="res://assets/art/characters/lpc/dread_knight_frames.tres" id="lpc_frames"]
+
+[resource]
+script = ExtResource("1_enemy")
+name = "Dread Knight"
+base_health = 42
+base_speed = 2
+damage = 10
+armor = 6
+sprite = ExtResource("lpc_frames")
+metadata/_custom_type_script = "uid://bkxof0lkpan6c"

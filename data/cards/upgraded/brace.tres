@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/brace.png" id="1_hd6uu"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_ds15i"]
+[ext_resource type="Script" path="res://scripts/cards/effects/block_effect.gd" id="3_8wqxm"]
+[ext_resource type="Script" path="res://scripts/cards/effects/draw_effect.gd" id="4_l78rj"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="5_mdpun"]
+
+[sub_resource type="Resource" id="Resource_6f88k"]
+script = ExtResource("3_8wqxm")
+amount = 8
+
+[sub_resource type="Resource" id="Resource_fl85y"]
+script = ExtResource("4_l78rj")
+
+[resource]
+script = ExtResource("5_mdpun")
+id = &"brace_plus"
+name = "Brace+"
+cost = 1
+type = 1
+art = ExtResource("1_hd6uu")
+upgraded = true
+effects = Array[ExtResource("2_ds15i")]([SubResource("Resource_6f88k"), SubResource("Resource_fl85y")])

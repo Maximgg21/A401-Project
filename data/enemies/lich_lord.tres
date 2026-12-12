@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://wam5k07d3fdha"]
+
+[ext_resource type="Script" uid="uid://bkxof0lkpan6c" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="SpriteFrames" path="res://assets/art/characters/lpc/lich_lord_frames.tres" id="lpc_frames"]
+[ext_resource type="Resource" uid="uid://bc5sq0gmprmci" path="res://data/enemies/skeleton.tres" id="summon"]
+
+[resource]
+script = ExtResource("1_enemy")
+name = "Lich Lord"
+base_health = 120
+base_speed = 2
+damage = 10
+attack_range = 3
+summon = ExtResource("summon")
+summon_count = 2
+summon_every = 3
+size = 1.5
+sprite = ExtResource("lpc_frames")
+metadata/_custom_type_script = "uid://bkxof0lkpan6c"

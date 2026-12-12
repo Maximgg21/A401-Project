@@ -10,6 +10,7 @@ const MAX_HAND_SIZE := 10
 const SMALL_HAND := { "overlap": 0.85, "angle": 5.0, "drop": 4.0 }
 const FULL_HAND := { "overlap": 0.55, "angle": 3.0, "drop": 3.0 }
 
+var source: Combatant # Hero whose bonuses cards show
 var card_hovered: CardView
 var selected_card: CardView
 
@@ -66,6 +67,7 @@ func display_hand(hand: Array[Card]) -> void:
 	for card_i in hand_size:
 		var card_view: CardView = CARD.instantiate()
 		card_view.card = hand[card_i]
+		card_view.source = source
 
 		# Card positioning in the hand
 		card_view.scale = Vector2(CARD_SCALE, CARD_SCALE)

@@ -21,7 +21,8 @@ enum CardRarity {
 @export var type: CardType
 @export var rarity: CardRarity
 @export var art: Texture2D
-@export var upgraded: bool = false
+@export var upgraded: bool = false # This is the + copy
+@export var upgrade: CardData # The + copy of this card
 @export var target_range: int = 1
 
 @export_group("Effects")
@@ -36,12 +37,13 @@ func needs_target() -> bool:
 	)
 
 
-func get_description() -> String:
+# Source adds its bonuses, like strength
+func get_description(source: Combatant = null) -> String:
 	if description_override:
 		return description_override
 	var lines: PackedStringArray = []
 	for effect in effects:
-		lines.append(effect.get_description())
+		lines.append(effect.get_description(source))
 	if needs_target():
 		lines.append("Range %d" % target_range)
 	return "\n".join(lines)

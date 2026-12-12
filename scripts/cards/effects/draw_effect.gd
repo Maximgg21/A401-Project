@@ -8,7 +8,7 @@ func apply(context: EffectContext) -> void:
 	context.deck.draw(amount)
 
 
-func get_description() -> String:
+func get_description(_source: Combatant = null) -> String:
 	if amount == 1:
 		return "Draw 1 card"
 	return "Draw %d cards" % amount

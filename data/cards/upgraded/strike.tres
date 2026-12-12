@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cmhty3c8jig7w"]
+
+[ext_resource type="Texture2D" uid="uid://dxvhmctx65uxi" path="res://assets/art/cards/strike.png" id="1_tjxvi"]
+[ext_resource type="Script" uid="uid://ow2y13dbd2nm" path="res://scripts/cards/effects/card_effect.gd" id="2_g1fdf"]
+[ext_resource type="Script" uid="uid://cw12sgysghj0y" path="res://scripts/cards/effects/damage_effect.gd" id="3_olevd"]
+[ext_resource type="Script" uid="uid://dc5aul7yuob7r" path="res://scripts/cards/card_data.gd" id="4_ch7ok"]
+
+[sub_resource type="Resource" id="Resource_grjj1"]
+script = ExtResource("3_olevd")
+amount = 9
+metadata/_custom_type_script = "uid://cw12sgysghj0y"
+
+[resource]
+script = ExtResource("4_ch7ok")
+id = &"strike_plus"
+name = "Strike+"
+cost = 1
+art = ExtResource("1_tjxvi")
+upgraded = true
+effects = Array[ExtResource("2_g1fdf")]([SubResource("Resource_grjj1")])
+metadata/_custom_type_script = "uid://dc5aul7yuob7r"

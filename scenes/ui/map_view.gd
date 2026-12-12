@@ -16,7 +16,9 @@ const DASH := 8.0
 @export var locked_color := Color(1, 1, 1, 0.3)
 @export var open_color := Color("#ffd24a")
 @export var cleared_color := Color("#d31d1d")
+@export var boss_color := Color("#ff6a5a")
 @export var font_size := 20
+@export var rest_icon: Texture2D
 
 var map: RunMap
 var _choices: Array[MapRoom] = []
@@ -62,7 +64,8 @@ func _draw() -> void:
 	for rooms in map.floors:
 		for room in rooms:
 			_draw_room(room)
-	if _hovered:
+	_draw_boss_title(map.floors.back()[0])
+	if _hovered and not _hovered.next.is_empty():
 		_draw_title(_hovered)
 
 
@@ -92,6 +95,9 @@ func _draw_room(room: MapRoom) -> void:
 			radius *= HOVER_GROW
 	draw_circle(center, radius, inside, true, -1, true)
 	draw_circle(center, radius, outline, false, 3.0, true)
+	if room.kind == MapRoom.Kind.REST and rest_icon:
+		var corner := Vector2(radius, radius) * 1.3
+		draw_texture_rect(rest_icon, Rect2(center - corner, corner * 2), false)
 	if not map.path.is_empty() and room == map.path.back():
 		draw_circle(center, radius + 6, open_color, false, 2.0, true) # You are here
 
@@ -102,6 +108,14 @@ func _draw_title(room: MapRoom) -> void:
 	var at := _room_position(room) - Vector2(width / 2, _radius(room) * HOVER_GROW + 10)
 	draw_string_outline(FONT, at, title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 6, Color.BLACK)
 	draw_string(FONT, at, title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+
+
+# Always shown, beside the circle
+func _draw_boss_title(room: MapRoom) -> void:
+	var title := room.get_title()
+	var at := _room_position(room) + Vector2(_radius(room) * HOVER_GROW + 12, font_size / 3.0)
+	draw_string_outline(FONT, at, title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 6, Color.BLACK)
+	draw_string(FONT, at, title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, boss_color)
 
 
 func _room_position(room: MapRoom) -> Vector2:

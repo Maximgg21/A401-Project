@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/fleet_foot.png" id="1_uhoxr"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_3mx34"]
+[ext_resource type="Script" path="res://scripts/cards/effects/speed_effect.gd" id="3_wg82w"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="4_hocem"]
+
+[sub_resource type="Resource" id="Resource_826e1"]
+script = ExtResource("3_wg82w")
+amount = 3
+
+[resource]
+script = ExtResource("4_hocem")
+id = &"fleet_foot_plus"
+name = "Fleet Foot+"
+cost = 1
+type = 3
+rarity = 1
+art = ExtResource("1_uhoxr")
+upgraded = true
+effects = Array[ExtResource("2_3mx34")]([SubResource("Resource_826e1")])

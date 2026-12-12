@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/mending.png" id="1_p4rq2"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_lqk8q"]
+[ext_resource type="Script" path="res://scripts/cards/effects/heal_effect.gd" id="3_6mupv"]
+[ext_resource type="Script" path="res://scripts/cards/effects/power_effect.gd" id="4_pify0"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="5_djnbd"]
+
+[sub_resource type="Resource" id="Resource_a0yn2"]
+script = ExtResource("3_6mupv")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_hpa3a"]
+script = ExtResource("4_pify0")
+name = "Mending+"
+icon = ExtResource("1_p4rq2")
+effects = Array[ExtResource("2_lqk8q")]([SubResource("Resource_a0yn2")])
+
+[resource]
+script = ExtResource("5_djnbd")
+id = &"mending_plus"
+name = "Mending+"
+cost = 1
+type = 3
+rarity = 1
+art = ExtResource("1_p4rq2")
+upgraded = true
+effects = Array[ExtResource("2_lqk8q")]([SubResource("Resource_hpa3a")])

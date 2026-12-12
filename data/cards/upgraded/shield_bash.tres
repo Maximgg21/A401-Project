@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/shield_bash.png" id="1_jyxxx"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_24f0f"]
+[ext_resource type="Script" path="res://scripts/cards/effects/damage_effect.gd" id="3_dfoum"]
+[ext_resource type="Script" path="res://scripts/cards/effects/block_effect.gd" id="4_qpfdq"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="5_uxpv7"]
+
+[sub_resource type="Resource" id="Resource_4uv7j"]
+script = ExtResource("3_dfoum")
+amount = 7
+
+[sub_resource type="Resource" id="Resource_icb2v"]
+script = ExtResource("4_qpfdq")
+amount = 7
+
+[resource]
+script = ExtResource("5_uxpv7")
+id = &"shield_bash_plus"
+name = "Shield Bash+"
+cost = 1
+art = ExtResource("1_jyxxx")
+upgraded = true
+effects = Array[ExtResource("2_24f0f")]([SubResource("Resource_4uv7j"), SubResource("Resource_icb2v")])

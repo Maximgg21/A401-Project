@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/prepare.png" id="1_v15jl"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_hacgu"]
+[ext_resource type="Script" path="res://scripts/cards/effects/draw_effect.gd" id="3_2y7hn"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="4_dlj51"]
+
+[sub_resource type="Resource" id="Resource_1f8dn"]
+script = ExtResource("3_2y7hn")
+amount = 3
+
+[resource]
+script = ExtResource("4_dlj51")
+id = &"prepare_plus"
+name = "Prepare+"
+type = 1
+art = ExtResource("1_v15jl")
+upgraded = true
+effects = Array[ExtResource("2_hacgu")]([SubResource("Resource_1f8dn")])

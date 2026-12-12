@@ -4,11 +4,11 @@
 [ext_resource type="Script" uid="uid://dc5aul7yuob7r" path="res://scripts/cards/card_data.gd" id="1_j7hgg"]
 [ext_resource type="Script" uid="uid://ow2y13dbd2nm" path="res://scripts/cards/effects/card_effect.gd" id="1_rfa6m"]
 [ext_resource type="Script" uid="uid://cw12sgysghj0y" path="res://scripts/cards/effects/damage_effect.gd" id="3_3gp6i"]
+[ext_resource type="Resource" path="res://data/cards/upgraded/strike.tres" id="upgrade"]
 
 [sub_resource type="Resource" id="Resource_ft0kp"]
 script = ExtResource("3_3gp6i")
 amount = 6
-upgraded = 9
 metadata/_custom_type_script = "uid://cw12sgysghj0y"
 
 [resource]
@@ -17,5 +17,6 @@ id = &"strike"
 name = "Strike"
 cost = 1
 art = ExtResource("1_2u5xd")
+upgrade = ExtResource("upgrade")
 effects = Array[ExtResource("1_rfa6m")]([SubResource("Resource_ft0kp")])
 metadata/_custom_type_script = "uid://dc5aul7yuob7r"
