@@ -4,6 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://tedkmt36dmp5" path="res://assets/art/ui/mainmenubg.png" id="2_bg"]
 [ext_resource type="Script" path="res://scenes/ui/map_view.gd" id="3_view"]
 [ext_resource type="FontFile" uid="uid://cobvc080r28oo" path="res://assets/fonts/Cinzel/Cinzel-Bold.ttf" id="4_font"]
+[ext_resource type="Texture2D" uid="uid://jyxirn3s0ubh" path="res://assets/art/craftpix_dungeon/fire_animation.png" id="5_fire"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/heart.png" id="6_heart"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rest"]
+atlas = ExtResource("5_fire")
+region = Rect2(80, 0, 48, 48)
 
 [node name="MapScreen" type="Control"]
 layout_mode = 3
@@ -63,7 +69,39 @@ offset_right = 300.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
+texture_filter = 1
 script = ExtResource("3_view")
+rest_icon = SubResource("AtlasTexture_rest")
+
+[node name="Health" type="HBoxContainer" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 224.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Heart" type="TextureRect" parent="Health"]
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthLabel" type="Label" parent="Health"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3529412, 0.3529412, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 24
+text = "80/80"
+vertical_alignment = 1
 
 [node name="MenuButton" type="Button" parent="."]
 unique_name_in_owner = true

@@ -13,7 +13,8 @@ func apply(context: EffectContext) -> void:
 			enemy.take_damage(amount + context.source.strength)
 
 
-func get_description() -> String:
+func get_description(source: Combatant = null) -> String:
+	var damage := _number(amount, amount + (source.strength if source else 0))
 	if radius == 1:
-		return "Deal %d damage to every enemy next to you" % amount
-	return "Deal %d damage to every enemy within %d tiles" % [amount, radius]
+		return "Deal %s damage to every enemy next to you" % damage
+	return "Deal %s damage to every enemy within %d tiles" % [damage, radius]

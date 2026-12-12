@@ -127,16 +127,19 @@ texture = SubResource("GradientTexture2D_6okyl")
 expand_mode = 1
 flip_h = true
 
-[node name="DescriptionLabel" type="Label" parent="Body/VBoxContainer" unique_id=620370239]
+[node name="DescriptionLabel" type="RichTextLabel" parent="Body/VBoxContainer" unique_id=620370239]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.7647059, 0.7019608, 0.5647059, 1)
-theme_override_fonts/font = ExtResource("6_mo7yc")
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.7647059, 0.7019608, 0.5647059, 1)
+theme_override_fonts/normal_font = ExtResource("6_mo7yc")
+bbcode_enabled = true
 text = "Card Description"
+scroll_active = false
+autowrap_mode = 3
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 3
 
 [node name="CostOrb" type="Panel" parent="." unique_id=274070914]
 layout_mode = 1

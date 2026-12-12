@@ -10,7 +10,7 @@ enum Trigger {
 const TRIGGER_TEXT := {
 	Trigger.TURN_START: "Each turn",
 	Trigger.TURN_END: "End of turn",
-	Trigger.WHEN_HIT: "When hit",
+	Trigger.WHEN_HIT: "When an enemy hits you",
 }
 
 @export var name: String
@@ -28,8 +28,8 @@ func activate(context: EffectContext) -> void:
 		effect.apply(context)
 
 
-func get_description() -> String:
+func get_description(source: Combatant = null) -> String:
 	var lines: PackedStringArray = [TRIGGER_TEXT[trigger] + ":"]
 	for effect in effects:
-		lines.append(effect.get_description())
+		lines.append(effect.get_description(source))
 	return "\n".join(lines)

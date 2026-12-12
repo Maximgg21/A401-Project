@@ -4,7 +4,7 @@ const SAVE_PATH := "user://settings.cfg"
 const SECTION := "settings"
 const SAVE_DELAY_SECONDS := 0.5
 
-const DEFAULT_FULLSCREEN := false
+const DEFAULT_FULLSCREEN := true
 const DEFAULT_SCREEN_SHAKE := true
 const DEFAULT_MASTER_VOLUME := 1.0
 

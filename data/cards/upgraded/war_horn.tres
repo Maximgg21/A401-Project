@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/war_horn.png" id="1_st1xa"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_weo4c"]
+[ext_resource type="Script" path="res://scripts/cards/effects/energy_effect.gd" id="3_bwfln"]
+[ext_resource type="Script" path="res://scripts/cards/effects/power_effect.gd" id="4_nec3r"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="5_xkaik"]
+
+[sub_resource type="Resource" id="Resource_1h4nu"]
+script = ExtResource("3_bwfln")
+
+[sub_resource type="Resource" id="Resource_2v3ri"]
+script = ExtResource("4_nec3r")
+name = "War Horn+"
+icon = ExtResource("1_st1xa")
+effects = Array[ExtResource("2_weo4c")]([SubResource("Resource_1h4nu")])
+
+[resource]
+script = ExtResource("5_xkaik")
+id = &"war_horn_plus"
+name = "War Horn+"
+cost = 2
+type = 3
+rarity = 2
+art = ExtResource("1_st1xa")
+upgraded = true
+effects = Array[ExtResource("2_weo4c")]([SubResource("Resource_2v3ri")])

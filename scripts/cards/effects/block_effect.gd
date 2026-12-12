@@ -8,5 +8,5 @@ func apply(context: EffectContext) -> void:
 	context.source.gain_block(amount)
 
 
-func get_description() -> String:
+func get_description(_source: Combatant = null) -> String:
 	return "Gain %d block" % amount

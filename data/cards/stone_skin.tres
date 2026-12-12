@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/cards/stone_skin.png" id="3_art"]
 [ext_resource type="Script" uid="uid://btof8ivg4xibo" path="res://scripts/cards/effects/block_effect.gd" id="s_block"]
 [ext_resource type="Script" path="res://scripts/cards/effects/power_effect.gd" id="s_power"]
+[ext_resource type="Resource" path="res://data/cards/upgraded/stone_skin.tres" id="upgrade"]
 
 [sub_resource type="Resource" id="e0"]
 script = ExtResource("s_block")
@@ -25,4 +26,5 @@ cost = 1
 type = 3
 rarity = 1
 art = ExtResource("3_art")
+upgrade = ExtResource("upgrade")
 effects = Array[ExtResource("2_effect")]([SubResource("e1")])

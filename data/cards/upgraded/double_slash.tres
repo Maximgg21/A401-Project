@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/double_slash.png" id="1_g18vf"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_nmc0o"]
+[ext_resource type="Script" path="res://scripts/cards/effects/damage_effect.gd" id="3_m16pk"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="4_5qng0"]
+
+[sub_resource type="Resource" id="Resource_fc3ur"]
+script = ExtResource("3_m16pk")
+amount = 6
+hits = 2
+
+[resource]
+script = ExtResource("4_5qng0")
+id = &"double_slash_plus"
+name = "Double Slash+"
+cost = 1
+art = ExtResource("1_g18vf")
+upgraded = true
+effects = Array[ExtResource("2_nmc0o")]([SubResource("Resource_fc3ur")])

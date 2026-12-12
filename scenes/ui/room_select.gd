@@ -10,9 +10,10 @@ const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 
 
 func _ready() -> void:
-	for file in ResourceLoader.list_directory(ROOMS_DIR):
-		if file.ends_with(".tres"):
-			_add_room(ROOMS_DIR + file)
+	for folder in ResourceLoader.list_directory(ROOMS_DIR):
+		for file in ResourceLoader.list_directory(ROOMS_DIR + folder):
+			if file.ends_with(".tres"):
+				_add_room(ROOMS_DIR + folder + file)
 	back_button.pressed.connect(_on_back_pressed)
 	if room_list.get_child_count() > 0:
 		(room_list.get_child(0) as Button).grab_focus()

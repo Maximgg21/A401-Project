@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://z34xhcssl2ix7"]
+
+[ext_resource type="Script" uid="uid://bkxof0lkpan6c" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="SpriteFrames" path="res://assets/art/characters/lpc/blood_orc_frames.tres" id="lpc_frames"]
+
+[resource]
+script = ExtResource("1_enemy")
+name = "Blood Orc"
+base_health = 38
+base_speed = 3
+damage = 7
+rage = 2
+sprite = ExtResource("lpc_frames")
+metadata/_custom_type_script = "uid://bkxof0lkpan6c"

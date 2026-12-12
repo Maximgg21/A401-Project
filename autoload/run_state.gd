@@ -6,6 +6,7 @@ const ROOMS_DIR := "res://data/rooms/"
 var rng := RandomNumberGenerator.new()
 var deck: Array[Card]
 var hero: Hero
+var health: int # Carried from room to room
 var room: RoomTemplate # Picked on the map
 var map: RunMap
 var map_room: MapRoom # Being fought
@@ -23,6 +24,7 @@ func start_run(custom_seed: int = -1) -> void:
 		rng.seed = randi()
 
 	hero = Hero.new(STARTER_HERO)
+	health = hero.max_health
 
 	deck.clear()
 	for card_data in hero.data.starting_deck.cards:
@@ -34,9 +36,10 @@ func start_run(custom_seed: int = -1) -> void:
 	print("RunState.start_run done, hero = ", hero)
 
 
-# full health, same deck
+# Fresh for a fight, keeps the run's health
 func reset_hero() -> void:
 	hero = Hero.new(hero.hero_data)
+	hero.current_health = health
 
 
 func enter_room(target: MapRoom) -> void:
@@ -48,11 +51,18 @@ func enter_room(target: MapRoom) -> void:
 func clear_room() -> void:
 	if map_room and map_room not in map.path:
 		map.path.append(map_room)
+	health = hero.current_health
 
 
-func _load_rooms() -> Array[RoomTemplate]:
-	var rooms: Array[RoomTemplate] = []
-	for file in ResourceLoader.list_directory(ROOMS_DIR):
-		if file.ends_with(".tres"):
-			rooms.append(load(ROOMS_DIR + file))
+# One folder per tier
+func _load_rooms() -> Dictionary[String, Array]:
+	var rooms: Dictionary[String, Array] = { }
+	for tier in RunMap.TIERS:
+		if tier == RunMap.REST:
+			continue
+		var folder: String = ROOMS_DIR + tier + "/"
+		rooms[tier] = []
+		for file in ResourceLoader.list_directory(folder):
+			if file.ends_with(".tres"):
+				rooms[tier].append(load(folder + file))
 	return rooms

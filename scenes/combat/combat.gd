@@ -5,8 +5,6 @@ const PAUSE_MENU := preload("res://scenes/ui/pause_menu.tscn")
 const ENEMY_VIEW := preload("res://entities/enemies/enemy_view.tscn")
 const DEFAULT_ENEMY := preload("res://data/enemies/orc.tres")
 
-var rng := RunState.rng
-
 @export var test_room: RoomTemplate
 @export var manager: CombatManager
 @export var renderer: CombatMapNode
@@ -16,6 +14,7 @@ var rng := RunState.rng
 @export var hud: CombatHud
 @export var camera: CombatCamera
 
+var rng := RunState.rng
 var _hovered: Combatant
 var _right_press_at: Vector2
 
@@ -37,6 +36,7 @@ func _ready() -> void:
 	entities.bind_view(manager.hero, hero_view)
 	overlay.setup(manager, renderer.map_renderer)
 	_connect_view(hero_view)
+	manager.entity_placed.connect(_on_entity_placed)
 
 	var enemies: Array[EnemyData] = test_room.enemies
 	if enemies.is_empty():
@@ -44,24 +44,13 @@ func _ready() -> void:
 
 	var spawn_pool: Array[Vector2i] = test_room.enemy_spawns.duplicate()
 	# duplication makes sure data is never shuffled
-	_shuffle(spawn_pool)
+	if not test_room.resource_path.contains("/boss/"): # Boss room keeps its layout
+		_shuffle(spawn_pool)
 	for data in enemies:
-		if spawn_pool.is_empty():
-			break
-		var enemy: Enemy = null
 		for i in spawn_pool.size():
-			enemy = manager.spawn_enemy(data, spawn_pool[i])
-			if enemy != null:
+			if manager.spawn_enemy(data, spawn_pool[i]): # Sprite comes from _on_entity_placed
 				spawn_pool.remove_at(i) # only delete a spawn that works
 				break
-
-		if enemy == null:
-			continue
-		var view: EnemyView = ENEMY_VIEW.instantiate()
-		units.add_child(view)
-		entities.bind_view(enemy, view)
-		view.face(hero_view.global_position)
-		_connect_view(view)
 
 	camera.setup(renderer.map_renderer)
 
@@ -85,6 +74,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			_right_press_at = mouse.position
 		elif mouse.position.distance_to(_right_press_at) < 4:
 			manager.set_hero_selected(false)
+
+
+# Room enemies and summons
+func _on_entity_placed(entity: MapEntity, _cell: Vector2i) -> void:
+	var enemy := entity as Enemy
+	if enemy == null:
+		return
+	var view: EnemyView = ENEMY_VIEW.instantiate()
+	units.add_child(view)
+	renderer.map_entities.bind_view(enemy, view)
+	view.face(hero_view.global_position)
+	_connect_view(view)
 
 
 func _on_hovered(combatant: Combatant) -> void:

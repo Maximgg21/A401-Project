@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/tumble.png" id="1_7jdc5"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_6lmo5"]
+[ext_resource type="Script" path="res://scripts/cards/effects/move_effect.gd" id="3_xfnj0"]
+[ext_resource type="Script" path="res://scripts/cards/effects/block_effect.gd" id="4_xnbvp"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="5_7ffg5"]
+
+[sub_resource type="Resource" id="Resource_l7wd3"]
+script = ExtResource("3_xfnj0")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_1pbkw"]
+script = ExtResource("4_xnbvp")
+
+[resource]
+script = ExtResource("5_7ffg5")
+id = &"tumble_plus"
+name = "Tumble+"
+type = 2
+art = ExtResource("1_7jdc5")
+upgraded = true
+effects = Array[ExtResource("2_6lmo5")]([SubResource("Resource_l7wd3"), SubResource("Resource_1pbkw")])

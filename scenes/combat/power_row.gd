@@ -10,6 +10,7 @@ const FONT := preload("res://assets/fonts/Cinzel/Cinzel-Bold.ttf")
 @export var border_color := Color("#2d4f9e")
 
 var _hero: Hero
+var _tags := RegEx.create_from_string("\\[.+?\\]") # Colors in descriptions
 
 
 func bind(hero: Hero) -> void:
@@ -31,7 +32,8 @@ func _on_powers_changed() -> void:
 	for power in _hero.powers:
 		counts[power] = counts.get(power, 0) + 1
 	for power in counts:
-		_add_icon(power.icon, "%s\n%s" % [power.name, power.get_description()], counts[power])
+		var text := _tags.sub(power.get_description(_hero), "", true)
+		_add_icon(power.icon, "%s\n%s" % [power.name, text], counts[power])
 
 
 func _add_icon(texture: Texture2D, tooltip: String, count: int, show_one := false) -> void:

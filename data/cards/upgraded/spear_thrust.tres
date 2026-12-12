@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cards/spear_thrust.png" id="1_lt156"]
+[ext_resource type="Script" path="res://scripts/cards/effects/card_effect.gd" id="2_ljjj7"]
+[ext_resource type="Script" path="res://scripts/cards/effects/damage_effect.gd" id="3_76l0k"]
+[ext_resource type="Script" path="res://scripts/cards/card_data.gd" id="4_axvk2"]
+
+[sub_resource type="Resource" id="Resource_6k74f"]
+script = ExtResource("3_76l0k")
+amount = 10
+
+[resource]
+script = ExtResource("4_axvk2")
+id = &"spear_thrust_plus"
+name = "Spear Thrust+"
+cost = 1
+art = ExtResource("1_lt156")
+upgraded = true
+target_range = 2
+effects = Array[ExtResource("2_ljjj7")]([SubResource("Resource_6k74f")])
