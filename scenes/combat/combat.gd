@@ -14,6 +14,7 @@ const DEFAULT_ENEMY := preload("res://data/enemies/orc.tres")
 @export var hud: CombatHud
 @export var camera: CombatCamera
 
+var rng := RunState.rng
 var _hovered: Combatant
 var _right_press_at: Vector2
 
@@ -22,8 +23,7 @@ func _ready() -> void:
 	add_child(PAUSE_MENU.instantiate())
 	if RunState.room:
 		test_room = RunState.room
-	# TODO: have this choose a spawn point in the template with rng
-	var hero_start = test_room.player_spawns[0]
+	var hero_start = test_room.player_spawns[rng.randi_range(0, test_room.player_spawns.size() - 1)]
 
 	var map := CombatMap.from_template(test_room)
 	manager.setup(map)
@@ -41,8 +41,16 @@ func _ready() -> void:
 	var enemies: Array[EnemyData] = test_room.enemies
 	if enemies.is_empty():
 		enemies = [DEFAULT_ENEMY] # room without a list
-	for i in mini(enemies.size(), test_room.enemy_spawns.size()):
-		manager.spawn_enemy(enemies[i], test_room.enemy_spawns[i])
+
+	var spawn_pool: Array[Vector2i] = test_room.enemy_spawns.duplicate()
+	# duplication makes sure data is never shuffled
+	if not test_room.resource_path.contains("/boss/"): # Boss room keeps its layout
+		_shuffle(spawn_pool)
+	for data in enemies:
+		for i in spawn_pool.size():
+			if manager.spawn_enemy(data, spawn_pool[i]): # Sprite comes from _on_entity_placed
+				spawn_pool.remove_at(i) # only delete a spawn that works
+				break
 
 	camera.setup(renderer.map_renderer)
 
@@ -94,3 +102,11 @@ func _connect_view(view: CombatantView) -> void:
 	view.unhovered.connect(hud._on_target_unhovered)
 	view.hovered.connect(_on_hovered)
 	view.unhovered.connect(_on_unhovered)
+
+
+func _shuffle(arr: Array) -> void: # this is also used in combat_deck
+	for i in range(arr.size() - 1, 0, -1): # Fisher–Yates shuffle
+		var j: int = rng.randi_range(0, i)
+		var temp = arr[j]
+		arr[j] = arr[i]
+		arr[i] = temp
